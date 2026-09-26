@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Rohan Dhiman</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+      /*
+        ============================================================
+        SECONDARY NAVIGATION
+        ============================================================
+      */
+
+      .secondary-nav-link:not(.selected):hover {
+        border-bottom-width: 3px !important;
+        border-bottom-color: rgba(0, 136, 204, 0.25) !important;
+        color: #005580 !important;
+        opacity: 1 !important;
+      }
+
+      .secondary-nav-link.selected {
+        color: #005f8f !important;
+        font-weight: 700 !important;
+        opacity: 1 !important;
+      }
+
+
+      /*
+        ============================================================
+        MAIN CONTENT BACKGROUND IMAGE
+        ============================================================
+      */
+
+      .main-content {
+        position: relative;
+      }
+
+      .name-banner {
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 73px;
+
+        background-image: url("./assets/banner.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        z-index: 0;
+
+        pointer-events: none;
+      }
+
+
+      /*
+        ============================================================
+        KEEP ALL EXISTING CONTENT ABOVE THE IMAGE
+        ============================================================
+      */
+
+      .content-layer {
+        position: relative;
+        z-index: 2;
+      }
+
+
+      /*
+        ============================================================
+        PROFILE IMAGE CAROUSEL
+        ============================================================
+      */
+
+      .profile-carousel {
+        position: relative;
+        float: left;
+
+        width: 200px;
+        height: 200px;
+
+        max-width: 100%;
+
+        margin-top: 0;
+        margin-left: 0;
+        margin-right: 20px;
+        margin-bottom: 10px;
+
+        box-sizing: border-box;
+
+        border: 1px solid #222222;
+        border-style: solid;
+
+        box-shadow: 2px 2px 8px 0 rgba(0, 0, 0, 0.5);
+
+        overflow: hidden;
+      }
+
+
+      /*
+        Actual profile image
+      */
+
+      .profile-carousel img {
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        object-fit: cover;
+      }
+
+
+      /*
+        ============================================================
+        CAROUSEL ARROWS
+        ============================================================
+      */
+
+      .carousel-arrow {
+        position: absolute;
+
+        bottom: 5px;
+
+        z-index: 10;
+
+        display: block;
+
+        padding: 0;
+        margin: 0;
+
+        border: 0;
+        background: transparent;
+
+        color: #ffffff;
+
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 30px;
+        font-weight: bold;
+        line-height: 28px;
+
+        text-shadow:
+          0 1px 2px rgba(0, 0, 0, 0.45);
+
+        cursor: pointer;
+
+        width: auto;
+        height: auto;
+
+        transition: opacity 0.15s ease;
+      }
+
+
+      /*
+        Left arrow
+      */
+
+      .carousel-arrow.left {
+        left: 10px;
+      }
+
+
+      /*
+        Right arrow
+      */
+
+      .carousel-arrow.right {
+        right: 10px;
+      }
+
+
+      /*
+        Hover
+      */
+
+      .carousel-arrow:hover {
+        opacity: 0.75;
+      }
+
+
+      /*
+        ============================================================
+        LEXSI LABS
+        ============================================================
+      */
+
+      .lexsi-labs {
+        display: flex;
+        align-items: center;
+
+        margin-top: 18px;
+      }
+
+      .lexsi-labs-logo {
+        height: 30px;
+
+        object-fit: contain;
+
+        display: block;
+      }
+
+
+      /*
+        ============================================================
+        MOBILE / TABLET
+        ============================================================
+      */
+
+      @media (max-width: 767px) {
+
+        .carousel-arrow {
+          opacity: 1;
+        }
+
+        .profile-carousel {
+          width: 200px;
+          height: 200px;
+        }
+
+        .name-banner {
+          height: 73px;
+        }
+
+      }
+    </style>
+  </head>
+
+
+  <body class="bg-white text-neutral-900 pt-[40px]">
+
+
+    <!-- =========================================================
+         PRIMARY DARK NAVBAR
+         ========================================================= -->
+
+    <header
+      class="fixed top-0 left-0 right-0 z-50 h-[40px] bg-[#171717]"
+    >
+
+      <div class="max-w-[1200px] mx-auto h-full">
+
+        <div
+          class="flex items-center h-full"
+          style="transform: translateY(-1px)"
+        >
+
+          <!-- Brand -->
+
+          <a
+            href="./index.html"
+            class="flex items-center h-full pl-0 pr-[20px] font-[Helvetica,Arial,sans-serif] text-[20px] leading-[20px] font-bold text-[#999999] no-underline whitespace-nowrap"
+          >
+            Rohan Dhiman
+          </a>
+
+
+          <!-- Navigation -->
+
+          <nav class="h-full">
+
+            <ul class="flex items-center h-full m-0 p-0 list-none">
+
+              <!-- Home -->
+
+              <li class="h-full">
+
+                <a
+                  href="./index.html"
+                  class="flex items-center h-full px-[12px] font-[Helvetica,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-white bg-black no-underline"
+                >
+                  Home
+                </a>
+
+              </li>
+
+
+              <!-- Publications -->
+
+              <li class="h-full">
+
+                <a
+                  href="./publication.html"
+                  class="flex items-center h-full px-[12px] font-[Helvetica,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
+                >
+                  Publications
+                </a>
+
+              </li>
+
+
+              <!-- Research Notes -->
+
+              <li class="h-full">
+
+                <a
+                  href="./research-notes.html"
+                  class="flex items-center h-full px-[12px] font-[Helvetica,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
+                >
+                  Research Notes
+                </a>
+
+              </li>
+
+            </ul>
+
+          </nav>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+
+    <!-- =========================================================
+         SECONDARY WHITE NAVBAR
+         ========================================================= -->
+
+    <div
+      class="sticky top-[40px] z-[99] block w-full box-border bg-white border-b border-[#e5e5e5] border-solid font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] leading-[18px] m-0 py-[6px] px-0 text-[#333333]"
+      style="
+        height: 46px;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+      "
+    >
+
+      <div class="max-w-[1200px] mx-auto h-full">
+
+        <nav class="h-full">
+
+          <ul
+            id="secondaryNav"
+            class="flex items-center h-full m-0 p-0 list-none"
+          >
+
+            <!-- BIO -->
+
+            <li class="h-full">
+
+              <a
+                href="#bio"
+                class="secondary-nav-link selected inline-block box-border bg-[rgba(0,136,204,0.06)] border-b-[3px] border-[#0088cc] border-solid text-[#005f8f] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+              >
+                Bio
+              </a>
+
+            </li>
+
+
+            <!-- NEWS -->
+
+            <li class="h-full">
+
+              <a
+                href="#news"
+                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+              >
+                News
+              </a>
+
+            </li>
+
+
+            <!-- RESEARCH -->
+
+            <li class="h-full">
+
+              <a
+                href="#research"
+                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+              >
+                Research
+              </a>
+
+            </li>
+
+
+            <!-- SERVICES -->
+
+            <li class="h-full">
+
+              <a
+                href="#services"
+                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+              >
+                Services
+              </a>
+
+            </li>
+
+
+            <!-- AWARDS -->
+
+            <li class="h-full">
+
+              <a
+                href="#awards"
+                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+              >
+                Awards
+              </a>
+
+            </li>
+
+
+            <!-- MISCS -->
+
+            <li class="h-full">
+
+              <a
+                href="#miscs"
+                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+              >
+                Miscs.
+              </a>
+
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- =========================================================
+         HOME CONTENT
+         ========================================================= -->
+
+    <main class="main-content max-w-[1200px] mx-auto">
+
+
+      <!-- =======================================================
+           WIDE BACKGROUND IMAGE
+           ======================================================= -->
+
+      <div class="name-banner"></div>
+
+
+
+      <!-- =======================================================
+           EXISTING CONTENT
+           ======================================================= -->
+
+      <div
+        class="content-layer grid grid-cols-1 xl:grid-cols-[832px_minmax(0,1fr)] gap-[30px] items-start"
+      >
+
+
+        <!-- =====================================================
+             LEFT COLUMN
+             ===================================================== -->
+
+        <section class="min-w-0">
+
+
+          <!-- =================================================
+               NAME + DIVIDER
+               ================================================= -->
+
+          <div class="py-[20px]">
+
+            <h1
+              class="m-0 text-left font-[Helvetica,Arial,sans-serif] text-[32px] leading-[38px] font-bold text-[#222222]"
+            >
+              Rohan Dhiman
+            </h1>
+
+
+            <hr
+              class="mt-[14px] mb-0 border-0 border-t border-[#e5e5e5]"
+            />
+
+          </div>
+
+
+
+          <!-- =================================================
+               BIO CONTENT
+               ================================================= -->
+
+          <div
+            class="font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
+          >
+
+
+            <!-- =================================================
+                 PROFILE IMAGE CAROUSEL
+                 ================================================= -->
+
+            <div class="profile-carousel">
+
+              <img
+                id="profileImage"
+                src="./assets/Profile1.png"
+                alt="Rohan Dhiman"
+              />
+
+
+              <!-- LEFT ARROW -->
+
+              <button
+                type="button"
+                class="carousel-arrow left"
+                onclick="previousProfile()"
+                aria-label="Previous profile image"
+              >
+                &lt;
+              </button>
+
+
+              <!-- RIGHT ARROW -->
+
+              <button
+                type="button"
+                class="carousel-arrow right"
+                onclick="nextProfile()"
+                aria-label="Next profile image"
+              >
+                &gt;
+              </button>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 INTRODUCTORY TEXT
+                 ================================================= -->
+
+            <p class="m-0">
+
+              I am a researcher and software engineer interested in machine
+              learning, data systems, and artificial intelligence. My work
+              focuses on building scalable systems and exploring machine
+              learning methods for real-world problems. I am particularly
+              interested in foundation models, causal learning, representation
+              learning, and robust machine learning. I am currently pursuing my
+              Master's degree in Computer Science at New York University.
+              Previously, I studied Computer Engineering at Thakur College of
+              Engineering and Technology, Mumbai. My work spans both
+              engineering and research, with experience building production
+              backend systems as well as experimenting with modern machine
+              learning techniques.
+
+            </p>
+
+
+            <!-- =================================================
+                 LEXSI LABS
+                 ================================================= -->
+
+            <div class="lexsi-labs">
+
+              <img
+                src="./assets/lexsi_labs_logo.svg"
+                alt="Lexsi Labs"
+                class="lexsi-labs-logo"
+              />
+
+            </div>
+
+
+            <!-- Clear float -->
+
+            <div class="clear-both"></div>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             RIGHT COLUMN
+             ===================================================== -->
+
+        <aside
+          class="w-full min-h-[20px] box-border bg-[rgb(245,245,245)] border border-[rgba(0,0,0,0.05)] rounded-[4px] shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.05)] mt-[10px] mb-[20px] px-[19px] py-[19px] font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
+        >
+        </aside>
+
+      </div>
+
+    </main>
+
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script>
+
+      /*
+        ============================================================
+        SECONDARY NAVIGATION
+        ============================================================
+      */
+
+      const navLinks = document.querySelectorAll(
+        ".secondary-nav-link"
+      );
+
+
+      navLinks.forEach((link) => {
+
+        link.addEventListener("click", function () {
+
+          /*
+            Reset all navigation items
+          */
+
+          navLinks.forEach((item) => {
+
+            item.classList.remove(
+              "selected",
+              "bg-[rgba(0,136,204,0.06)]",
+              "border-[#0088cc]",
+              "border-b-[3px]",
+              "text-[#005f8f]"
+            );
+
+
+            item.classList.add(
+              "bg-transparent",
+              "border-[rgba(0,0,0,0)]",
+              "border-b-[2px]",
+              "text-[#0088cc]"
+            );
+
+          });
+
+
+          /*
+            Apply selected styling
+          */
+
+          this.classList.remove(
+            "bg-transparent",
+            "border-[rgba(0,0,0,0)]",
+            "border-b-[2px]",
+            "text-[#0088cc]"
+          );
+
+
+          this.classList.add(
+            "selected",
+            "bg-[rgba(0,136,204,0.06)]",
+            "border-[#0088cc]",
+            "border-b-[3px]",
+            "text-[#005f8f]"
+          );
+
+        });
+
+      });
+
+
+
+      /*
+        ============================================================
+        PROFILE IMAGE CAROUSEL
+        ============================================================
+      */
+
+      const profileImages = [
+        "./assets/Profile1.png",
+        "./assets/Profile2.png"
+      ];
+
+
+      let currentProfile = 0;
+
+
+      const profileImage =
+        document.getElementById("profileImage");
+
+
+      /*
+        Display a particular profile image
+      */
+
+      function showProfile(index) {
+
+        currentProfile =
+          (index + profileImages.length) %
+          profileImages.length;
+
+
+        profileImage.src =
+          profileImages[currentProfile];
+
+      }
+
+
+      /*
+        Previous image
+      */
+
+      function previousProfile() {
+
+        showProfile(currentProfile - 1);
+
+      }
+
+
+      /*
+        Next image
+      */
+
+      function nextProfile() {
+
+        showProfile(currentProfile + 1);
+
+      }
+
+    </script>
+
+  </body>
+</html>
