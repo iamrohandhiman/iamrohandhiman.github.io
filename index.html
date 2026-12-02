@@ -7,14 +7,11 @@
   <meta name="description" content="Rohan Dhiman: researcher at Lexsi Labs working on tabular and time-series foundation models. Incoming MSCS student at NYU Courant." />
   <meta name="theme-color" content="#171717" />
   <meta property="og:title" content="Rohan Dhiman" />
-  <meta property="og:description" content="Foundation models for tabular and time-series data. Lexsi Labs, NYU Courant (incoming)." />
+  <meta property="og:description" content="Rohan Dhiman: researcher at Lexsi Labs working on tabular and time-series foundation models. Incoming MSCS student at NYU Courant." />
   <meta property="og:type" content="website" />
-
-  <!-- Inter loads from Google Fonts for a consistent look on every browser; the stack below falls back to each OS's best system sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
   <style>
     :root {
       --font: "Inter", "Helvetica Neue", Helvetica, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", Arial, sans-serif;
@@ -116,44 +113,74 @@
       .profile { float: none; margin: 0 auto 16px; }
     }
     @media (min-width: 768px) { .mobile-menu { display: none !important; } }
-  </style>
-</head>
+  
 
+    /* ---- additions: media column, zoom, lightbox, buttons, blocky publications ---- */
+    .mediacol { flex: 0 0 440px; min-width: 0; }
+    .media .soon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; color: #bbb; font-size: 13px; text-align: center; background: #1b1b1b; }
+    .media iframe { z-index: 1; }
+    .zoom { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid #dedede; border-radius: 4px; background: #f4f6f8; overflow: hidden; cursor: zoom-in; font: inherit; }
+    .zoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .zoom .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; text-align: center; color: #777; font-size: 12px; line-height: 18px; }
+    .zoom::after { content: "Click to enlarge"; position: absolute; right: 8px; bottom: 8px; padding: 3px 7px; border-radius: 2px; background: rgba(0,0,0,.65); color: #fff; font-size: 11px; line-height: 14px; }
+    .zoom:hover { border-color: var(--link); }
+    .lightbox { position: fixed; inset: 0; z-index: 500; display: none; align-items: center; justify-content: center; padding: 28px; background: rgba(0,0,0,.88); cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+    .lightbox .close { position: absolute; top: 8px; right: 14px; padding: 0 8px; background: none; border: 0; color: #fff; font: 400 34px/40px var(--font); cursor: pointer; }
+    .btn { display: inline-block; padding: 5px 11px; border: 1px solid #ccc; border-radius: 3px; background: #fff; color: #333; font-size: 12px; font-weight: 500; line-height: 18px; }
+    .btn:hover { background: #e6e6e6; border-color: #adadad; color: #333; text-decoration: none; }
+    .btn-primary { background: #428bca; border-color: #357ebd; color: #fff; }
+    .btn-primary:hover { background: #3071a9; border-color: #285e8e; color: #fff; }
+    .note h2 { margin-top: 4px; font-size: 22px; line-height: 28px; }
+    .note h3 { margin: 22px 0 8px; font-size: 16px; line-height: 22px; color: var(--ink); }
+    .note p, .note li { font-size: 13px; line-height: 20px; }
+    .note ul { margin: 0; padding-left: 20px; }
+    .note .zoom, .note .slides { max-width: 720px; }
+    .slides { position: relative; aspect-ratio: 16 / 9; border: 1px solid #dedede; background: #f4f6f8; }
+    .slides iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .slides .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; text-align: center; color: #777; font-size: 12px; }
+    .caption { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+    /* publications: flat, blocky, Bootstrap-3-era look */
+    .crumbs { display: flex; flex-wrap: wrap; margin: 20px 0 0; padding: 8px 15px; list-style: none; background: #f5f5f5; border-radius: 4px; font-size: 13px; }
+    .crumbs li + li::before { content: "/"; padding: 0 6px; color: #ccc; }
+    .crumbs li:last-child { color: #777; }
+    .pubs h1 { padding-top: 18px; font-size: 30px; font-weight: 500; }
+    .pubs h1 small { font-size: 15px; font-weight: 400; color: #777; }
+    .pub-head { margin-top: 20px; padding: 10px 15px; border: 1px solid #ddd; background: #f5f5f5; color: #333; font-size: 14px; font-weight: 700; }
+    .pub { display: flex; border: 1px solid #ddd; border-top: 0; background: #fff; }
+    .pub .year { flex: 0 0 82px; padding: 14px 4px; background: #428bca; color: #fff; font-size: 17px; font-weight: 700; line-height: 20px; text-align: center; }
+    .pub .year small { display: block; font-size: 12px; font-weight: 400; opacity: .9; }
+    .pub .body { min-width: 0; padding: 12px 16px 14px; }
+    .pub .title { margin-bottom: 4px; font-size: 16px; line-height: 21px; font-weight: 700; color: #222; }
+    .pub .authors { margin-bottom: 3px; font-size: 13px; line-height: 19px; }
+    .pub .venue { margin-bottom: 9px; font-size: 12px; line-height: 18px; color: #666; }
+    .pub .stack { margin-bottom: 10px; }
+    .label { display: inline-block; margin: 0 3px 3px 0; padding: .2em .6em .3em; border-radius: .25em; background: #5bc0de; color: #fff; font-size: 75%; font-weight: 700; line-height: 1; white-space: nowrap; }
+    .pub .actions .btn { margin-right: 4px; }
+
+    @media (max-width: 767px) { .mediacol { flex: none; width: 100%; } .pub .year { flex-basis: 60px; font-size: 15px; } }
+</style>
+</head>
 <body>
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="./index.html">Rohan Dhiman</a>
-      <nav aria-label="Main">
-        <ul class="topnav">
-          <li><a href="./index.html" aria-current="page">Home</a></li>
-          <li><a href="./publication.html">Publications</a></li>
-          <li><a href="./research-notes.html">Research Notes</a></li>
-        </ul>
-      </nav>
-      <button id="menuBtn" class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
+      <nav aria-label="Main"><ul class="topnav"><li><a href="./index.html" aria-current="page">Home</a></li><li><a href="./research-notes.html">Research Notes</a></li></ul></nav>
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
-    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile">
-      <a href="./index.html" aria-current="page">Home</a>
-      <a href="./publication.html">Publications</a>
-      <a href="./research-notes.html">Research Notes</a>
-    </nav>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile"><a href="./index.html" aria-current="page">Home</a><a href="./publication.html">Publications</a><a href="./research-notes.html">Research Notes</a></nav>
   </header>
-
   <div class="subbar">
-    <div class="wrap">
-      <nav aria-label="On this page">
-        <ul class="subnav" id="subnav">
-          <li><a href="#bio" class="selected">Bio</a></li>
-          <li><a href="#news">News</a></li>
-          <li><a href="#research">Research</a></li>
-        </ul>
-      </nav>
-    </div>
+    <div class="wrap"><nav aria-label="On this page"><ul class="subnav" id="subnav">
+      <li><a href="#bio" class="selected">Bio</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#research">Research</a></li>
+    </ul></nav></div>
   </div>
 
-  <main class="wrap">
+  <main class="wrap" id="top">
     <div class="banner" aria-hidden="true"></div>
     <div class="content">
       <section id="bio">
@@ -219,38 +246,7 @@
 
       <hr />
 
-      <section id="research">
-        <h2>Selected Research Works / Projects</h2>
-
-        <article class="card">
-          <div class="media text">Sign-invariant MoE for time-series foundation models</div>
-          <div class="info">
-            <div class="kicker">Current research</div>
-            <h3>Sign-Invariant Mixture-of-Experts for Time-Series Foundation Models</h3>
-            <p class="meta">Lexsi Labs &middot; 2026</p>
-            <p class="desc">
-              Training Timestral-5M from random initialization on the CauKer2M synthetic corpus and evaluating zero-shot on all 97 GIFT-Eval configurations against a seasonal-naive reference, alongside an Orion baseline.
-            </p>
-            <span class="tag blue">ONGOING RESEARCH</span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="media">
-            <iframe src="https://drive.google.com/file/d/1Y6O7SHZtNWbOFXnXG-GVIoUEhQrk4g55/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Diagonals - News Intelligence Platform"></iframe>
-          </div>
-          <div class="info">
-            <div class="kicker">Featured project</div>
-            <h3>Diagonals: News Intelligence Platform</h3>
-            <p class="meta">Google AdMob &middot; 2025</p>
-            <p class="authors">Rohan Dhiman* &middot; Sachin Gupta*</p>
-            <span class="tag">SIDE PROJECT</span>
-            <div class="links">
-              <a href="https://drive.google.com/file/d/1Y6O7SHZtNWbOFXnXG-GVIoUEhQrk4g55/view" target="_blank" rel="noopener noreferrer">Watch the demo</a>
-            </div>
-          </div>
-        </article>
-      </section>
+     
     </div>
   </main>
 
@@ -260,51 +256,83 @@
       <nav aria-label="Footer">
         <a href="https://github.com/iamrohandhiman" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://lexsi.ai/resources/research-papers" target="_blank" rel="noopener noreferrer">Lexsi Labs</a>
-        <a href="#bio">Back to top</a>
+        <a href="#top">Back to top</a>
       </nav>
     </div>
   </footer>
-
   <script>
-    (function () {
-      /* secondary nav: highlight on click and while scrolling */
-      var links = Array.prototype.slice.call(document.querySelectorAll("#subnav a"));
-      function select(id) {
-        links.forEach(function (a) { a.classList.toggle("selected", a.getAttribute("href") === "#" + id); });
-      }
-      links.forEach(function (a) {
-        a.addEventListener("click", function () { select(a.getAttribute("href").slice(1)); });
-      });
-      var sections = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
-      function onScroll() {
-        var y = window.scrollY + 140, current = sections[0] && sections[0].id;
-        sections.forEach(function (s) { if (s.offsetTop <= y) current = s.id; });
-        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1].id;
-        if (current) select(current);
-      }
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+(function () {
+  var $ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-      /* profile carousel */
-      var imgs = ["./assets/Profile1.png", "./assets/Profile2.png"], i = 0;
-      var el = document.getElementById("profileImage");
-      function show(n) { i = (n + imgs.length) % imgs.length; el.src = imgs[i]; }
-      document.getElementById("prevBtn").addEventListener("click", function () { show(i - 1); });
-      document.getElementById("nextBtn").addEventListener("click", function () { show(i + 1); });
+  /* secondary nav (home page only) */
+  var links = $("#subnav a");
+  if (links.length) {
+    var select = function (id) { links.forEach(function (a) { a.classList.toggle("selected", a.getAttribute("href") === "#" + id); }); };
+    links.forEach(function (a) { a.addEventListener("click", function () { select(a.getAttribute("href").slice(1)); }); });
+    var sections = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+    var onScroll = function () {
+      var y = window.scrollY + 140, cur = sections[0] && sections[0].id;
+      sections.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = sections[sections.length - 1].id;
+      if (cur) select(cur);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
 
-      /* mobile menu */
-      var btn = document.getElementById("menuBtn"), menu = document.getElementById("mobileMenu");
-      function setMenu(open) {
-        menu.classList.toggle("open", open);
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-      }
-      btn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
-      menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
-      document.addEventListener("click", function (e) {
-        if (!menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);
-      });
-    })();
-  </script>
+  /* profile carousel */
+  var pimg = document.getElementById("profileImage");
+  if (pimg) {
+    var imgs = ["./assets/Profile1.png", "./assets/Profile2.png"], i = 0;
+    var show = function (n) { i = (n + imgs.length) % imgs.length; pimg.src = imgs[i]; };
+    document.getElementById("prevBtn").addEventListener("click", function () { show(i - 1); });
+    document.getElementById("nextBtn").addEventListener("click", function () { show(i + 1); });
+  }
+
+  /* mobile menu */
+  var btn = document.getElementById("menuBtn"), menu = document.getElementById("mobileMenu");
+  var setMenu = function (open) { menu.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); };
+  btn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("click", function (e) { if (!menu.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
+
+  /* Google Drive videos: put the file ID in data-drive-id; empty ID keeps the "coming soon" panel */
+  $("iframe[data-drive-id]").forEach(function (f) {
+    var id = (f.getAttribute("data-drive-id") || "").trim(), soon = f.parentNode.querySelector(".soon");
+    if (id) { f.src = "https://drive.google.com/file/d/" + id + "/preview"; if (soon) soon.style.display = "none"; }
+    else { f.style.display = "none"; }
+  });
+
+  /* slides: Office viewer needs a public URL, so only wire it up on a deployed site */
+  $("iframe[data-pptx]").forEach(function (f) {
+    if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.|\[::1\])/.test(location.hostname)) { f.style.display = "none"; return; }
+    f.src = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(new URL(f.getAttribute("data-pptx"), location.href).href);
+  });
+
+  /* image lightbox */
+  var lb = document.createElement("div");
+  lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Enlarged image");
+  lb.innerHTML = '<button type="button" class="close" aria-label="Close">&times;</button><img alt="">';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector("img"), closeBtn = lb.querySelector(".close"), opener = null;
+  var openLb = function (src, alt, from) { lbImg.src = src; lbImg.alt = alt || ""; lb.classList.add("open"); document.body.style.overflow = "hidden"; opener = from; closeBtn.focus(); };
+  var closeLb = function () { lb.classList.remove("open"); document.body.style.overflow = ""; if (opener) opener.focus(); };
+  lb.addEventListener("click", closeLb);
+  $(".zoom").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var im = b.querySelector("img");
+      if (!im || im.style.display === "none") return;
+      openLb(b.getAttribute("data-src") || im.src, im.alt, b);
+    });
+  });
+  $("a.zoom-link").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); openLb(a.getAttribute("href"), a.getAttribute("data-alt"), a); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    setMenu(false); if (lb.classList.contains("open")) closeLb();
+  });
+})();
+</script>
 </body>
 </html>

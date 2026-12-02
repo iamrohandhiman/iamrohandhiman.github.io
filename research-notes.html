@@ -1,146 +1,292 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Notes | Rohan Dhiman</title>
+  <meta name="description" content="Research notes by Rohan Dhiman: sign-invariant Mixture-of-Experts for time-series foundation models." />
+  <meta name="theme-color" content="#171717" />
+  <meta property="og:title" content="Research Notes | Rohan Dhiman" />
+  <meta property="og:description" content="Research notes by Rohan Dhiman: sign-invariant Mixture-of-Experts for time-series foundation models." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font: "Inter", "Helvetica Neue", Helvetica, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", Arial, sans-serif;
+      --ink: #222; --text: #333; --muted: #666; --rule: #e5e5e5;
+      --link: #0088cc; --link-hover: #005580; --link-dark: #005f8f;
+      --nav: #171717; --nav-text: #999;
+      --top: 40px; --sub: 46px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top) + var(--sub) + 12px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 0; padding-top: var(--top); font-family: var(--font); font-size: 13px; line-height: 1.45; color: var(--text); background: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+    a { color: var(--link); text-decoration: none; cursor: pointer; }
+    a:hover { color: var(--link-hover); text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-  <title>Research Notes — Rohan Dhiman</title>
+    /* primary dark bar */
+    .topbar { position: fixed; inset: 0 0 auto 0; z-index: 200; height: var(--top); background: var(--nav); }
+    .topbar .wrap { display: flex; align-items: center; height: 100%; }
+    .brand { padding-right: 20px; font-size: 20px; font-weight: 700; color: var(--nav-text); white-space: nowrap; }
+    .brand:hover { color: #fff; text-decoration: none; }
+    .topnav { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; }
+    .topnav a { display: flex; align-items: center; height: 100%; padding: 0 12px; font-size: 13px; font-weight: 700; color: var(--nav-text); }
+    .topnav a:hover { background: #252525; color: #fff; text-decoration: none; }
+    .topnav a[aria-current="page"] { background: #000; color: #fff; }
+    .menu-btn { display: none; margin-left: auto; width: 40px; height: 40px; padding: 0; background: none; border: 0; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+    .menu-btn span { display: block; width: 22px; height: 2px; background: var(--nav-text); }
+    .menu-btn:hover span { background: #fff; }
+    .mobile-menu { display: none; position: absolute; left: 0; right: 0; top: var(--top); background: var(--nav); border-top: 1px solid #292929; box-shadow: 0 6px 12px rgba(0,0,0,.25); }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 12px 20px; font-size: 14px; font-weight: 700; color: var(--nav-text); }
+    .mobile-menu a:hover { background: #252525; color: #fff; text-decoration: none; }
+    .mobile-menu a[aria-current="page"] { background: #000; color: #fff; }
 
-  <script src="https://cdn.tailwindcss.com"></script>
+    /* secondary white bar */
+    .subbar { position: sticky; top: var(--top); z-index: 99; height: var(--sub); background: #fff; border-bottom: 1px solid var(--rule); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .subbar .wrap { height: 100%; }
+    .subnav { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .subnav::-webkit-scrollbar { display: none; }
+    .subnav li { flex: 0 0 auto; height: 100%; }
+    .subnav a { display: flex; align-items: center; height: 100%; padding: 0 14px; border-bottom: 3px solid transparent; font-size: 13px; white-space: nowrap; }
+    .subnav a:hover { border-bottom-color: rgba(0,136,204,.25); color: var(--link-hover); text-decoration: none; }
+    .subnav a.selected { background: rgba(0,136,204,.06); border-bottom-color: var(--link); color: var(--link-dark); font-weight: 700; }
+
+    /* page */
+    main { position: relative; padding: 0 16px; }
+    .banner { position: absolute; inset: 0 0 auto 0; height: 73px; background: #f0f3f6 url("./assets/banner.png") center / cover no-repeat; pointer-events: none; }
+    .content { position: relative; z-index: 2; max-width: 832px; }
+    h1 { margin: 0; padding-top: 20px; font-size: 32px; line-height: 38px; font-weight: 700; color: var(--ink); }
+    h2 { margin: 0 0 12px; font-size: 25px; line-height: 30px; font-weight: 700; color: var(--ink); }
+    hr { margin: 18px 0; border: 0; border-top: 1px solid var(--rule); }
+    .lead-rule { margin: 14px 0 20px; }
+    p { margin: 0; }
+
+    .profile { float: left; position: relative; width: 200px; height: 200px; margin: 0 20px 10px 0; border: 1px solid #222; box-shadow: 2px 2px 8px rgba(0,0,0,.5); overflow: hidden; background: #ddd; }
+    .profile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .arrow { position: absolute; bottom: 5px; padding: 4px 8px; background: none; border: 0; color: #fff; font: 700 30px/28px var(--font); text-shadow: 0 1px 3px rgba(0,0,0,.6); cursor: pointer; }
+    .arrow:hover { opacity: .75; }
+    .arrow.left { left: 2px; } .arrow.right { right: 2px; }
+    .lexsi { display: inline-block; margin-top: 18px; }
+    .lexsi img { display: block; height: 30px; }
+    .clear { clear: both; }
+    .interests { margin-bottom: 14px; }
+
+    ul.news { margin: 0; padding-left: 18px; font-size: 12px; line-height: 18px; }
+    ul.news li { margin-bottom: 4px; }
+
+    /* project cards */
+    .card { display: flex; gap: 18px; padding: 14px; margin-bottom: 14px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .card:hover { border-color: #d3d3d3; }
+    .media { flex: 0 0 440px; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #000; border: 1px solid #dedede; }
+    .media iframe { position: absolute; left: 0; top: -80px; width: 100%; height: calc(100% + 80px); border: 0; }
+    .media.text { background: linear-gradient(135deg, #0b3a53, #0088cc); display: flex; align-items: center; justify-content: center; padding: 18px; color: #fff; font-size: 18px; line-height: 24px; font-weight: 600; text-align: center; }
+    .info { min-width: 0; flex: 1; padding: 2px 0; }
+    .kicker { margin-bottom: 7px; font-size: 11px; line-height: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: #777; }
+    .card h3 { margin: 0 0 7px; font-size: 18px; line-height: 23px; font-weight: 600; color: var(--ink); }
+    .meta { margin-bottom: 8px; font-size: 13px; line-height: 19px; color: #444; }
+    .authors { margin-bottom: 12px; font-size: 12px; line-height: 18px; color: var(--muted); }
+    .desc { margin-bottom: 12px; font-size: 13px; line-height: 19px; color: #444; }
+    .tag { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 14px; border: 1px solid #e5d36a; border-radius: 3px; background: #fff3b0; color: #665719; font-size: 11px; font-weight: 600; letter-spacing: .07em; }
+    .tag.blue { border-color: #9fd3ee; background: #e6f4fb; color: var(--link-dark); }
+    .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; }
+
+    footer { margin-top: 30px; padding: 18px 16px 30px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+    footer .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+    footer nav { display: flex; gap: 14px; }
+
+    @media (max-width: 767px) {
+      .brand { font-size: 18px; padding-left: 16px; }
+      .topnav { display: none; }
+      .menu-btn { display: flex; margin-right: 10px; }
+      .banner { height: 73px; }
+      .card { flex-direction: column; }
+      .media { flex: none; width: 100%; }
+    }
+    @media (max-width: 480px) {
+      h1 { font-size: 28px; }
+      .profile { float: none; margin: 0 auto 16px; }
+    }
+    @media (min-width: 768px) { .mobile-menu { display: none !important; } }
+  
+
+    /* ---- additions: media column, zoom, lightbox, buttons, blocky publications ---- */
+    .mediacol { flex: 0 0 440px; min-width: 0; }
+    .media .soon { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; color: #bbb; font-size: 13px; text-align: center; background: #1b1b1b; }
+    .media iframe { z-index: 1; }
+    .zoom { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 1px solid #dedede; border-radius: 4px; background: #f4f6f8; overflow: hidden; cursor: zoom-in; font: inherit; }
+    .zoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .zoom .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; text-align: center; color: #777; font-size: 12px; line-height: 18px; }
+    .zoom::after { content: "Click to enlarge"; position: absolute; right: 8px; bottom: 8px; padding: 3px 7px; border-radius: 2px; background: rgba(0,0,0,.65); color: #fff; font-size: 11px; line-height: 14px; }
+    .zoom:hover { border-color: var(--link); }
+    .lightbox { position: fixed; inset: 0; z-index: 500; display: none; align-items: center; justify-content: center; padding: 28px; background: rgba(0,0,0,.88); cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+    .lightbox .close { position: absolute; top: 8px; right: 14px; padding: 0 8px; background: none; border: 0; color: #fff; font: 400 34px/40px var(--font); cursor: pointer; }
+    .btn { display: inline-block; padding: 5px 11px; border: 1px solid #ccc; border-radius: 3px; background: #fff; color: #333; font-size: 12px; font-weight: 500; line-height: 18px; }
+    .btn:hover { background: #e6e6e6; border-color: #adadad; color: #333; text-decoration: none; }
+    .btn-primary { background: #428bca; border-color: #357ebd; color: #fff; }
+    .btn-primary:hover { background: #3071a9; border-color: #285e8e; color: #fff; }
+    .note h2 { margin-top: 4px; font-size: 22px; line-height: 28px; }
+    .note h3 { margin: 22px 0 8px; font-size: 16px; line-height: 22px; color: var(--ink); }
+    .note p, .note li { font-size: 13px; line-height: 20px; }
+    .note ul { margin: 0; padding-left: 20px; }
+    .note .zoom, .note .slides { max-width: 720px; }
+    .slides { position: relative; aspect-ratio: 16 / 9; border: 1px solid #dedede; background: #f4f6f8; }
+    .slides iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .slides .ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 14px; text-align: center; color: #777; font-size: 12px; }
+    .caption { margin-top: 6px; font-size: 12px; color: var(--muted); }
+
+    /* publications: flat, blocky, Bootstrap-3-era look */
+    .crumbs { display: flex; flex-wrap: wrap; margin: 20px 0 0; padding: 8px 15px; list-style: none; background: #f5f5f5; border-radius: 4px; font-size: 13px; }
+    .crumbs li + li::before { content: "/"; padding: 0 6px; color: #ccc; }
+    .crumbs li:last-child { color: #777; }
+    .pubs h1 { padding-top: 18px; font-size: 30px; font-weight: 500; }
+    .pubs h1 small { font-size: 15px; font-weight: 400; color: #777; }
+    .pub-head { margin-top: 20px; padding: 10px 15px; border: 1px solid #ddd; background: #f5f5f5; color: #333; font-size: 14px; font-weight: 700; }
+    .pub { display: flex; border: 1px solid #ddd; border-top: 0; background: #fff; }
+    .pub .year { flex: 0 0 82px; padding: 14px 4px; background: #428bca; color: #fff; font-size: 17px; font-weight: 700; line-height: 20px; text-align: center; }
+    .pub .year small { display: block; font-size: 12px; font-weight: 400; opacity: .9; }
+    .pub .body { min-width: 0; padding: 12px 16px 14px; }
+    .pub .title { margin-bottom: 4px; font-size: 16px; line-height: 21px; font-weight: 700; color: #222; }
+    .pub .authors { margin-bottom: 3px; font-size: 13px; line-height: 19px; }
+    .pub .venue { margin-bottom: 9px; font-size: 12px; line-height: 18px; color: #666; }
+    .pub .stack { margin-bottom: 10px; }
+    .label { display: inline-block; margin: 0 3px 3px 0; padding: .2em .6em .3em; border-radius: .25em; background: #5bc0de; color: #fff; font-size: 75%; font-weight: 700; line-height: 1; white-space: nowrap; }
+    .pub .actions .btn { margin-right: 4px; }
+
+    @media (max-width: 767px) { .mediacol { flex: none; width: 100%; } .pub .year { flex-basis: 60px; font-size: 15px; } }
+</style>
 </head>
-
-<body class="bg-white text-neutral-900 pt-[40px]">
-
-  <!-- Fixed Navbar -->
-  <header class="fixed top-0 left-0 right-0 z-50 h-[40px] bg-[#171717]">
-
-    <div class="max-w-[1200px] mx-auto h-full">
-
-      <div
-        class="flex items-center h-full"
-        style="transform: translateY(-1px);"
-      >
-
-        <!-- Brand -->
-        <a
-          href="./index.html"
-          class="
-            flex items-center h-full
-            pl-0
-            pr-[20px]
-
-            font-[Helvetica,Arial,sans-serif]
-            text-[20px]
-            leading-[20px]
-            font-bold
-
-            text-[#999999]
-            no-underline
-            whitespace-nowrap
-          "
-        >
-          Rohan Dhiman
-        </a>
-
-
-        <!-- Navigation -->
-        <nav class="h-full">
-
-          <ul class="flex items-center h-full m-0 p-0 list-none">
-
-            <!-- Home -->
-            <li class="h-full">
-              <a
-                href="./index.html"
-                class="
-                  flex items-center h-full
-                  px-[12px]
-
-                  font-[Helvetica,Arial,sans-serif]
-                  text-[13px]
-                  leading-[20px]
-                  font-bold
-
-                  text-[#999999]
-                  no-underline
-
-                  hover:bg-[#252525]
-                  hover:text-white
-                "
-              >
-                Home
-              </a>
-            </li>
-
-
-            <!-- Publications -->
-            <li class="h-full">
-              <a
-                href="./publication.html"
-                class="
-                  flex items-center h-full
-                  px-[12px]
-
-                  font-[Helvetica,Arial,sans-serif]
-                  text-[13px]
-                  leading-[20px]
-                  font-bold
-
-                  text-[#999999]
-                  no-underline
-
-                  hover:bg-[#252525]
-                  hover:text-white
-                "
-              >
-                Publications
-              </a>
-            </li>
-
-
-            <!-- Research Notes - SELECTED -->
-            <li class="h-full">
-              <a
-                href="./research-notes.html"
-                class="
-                  flex items-center h-full
-                  px-[12px]
-
-                  font-[Helvetica,Arial,sans-serif]
-                  text-[13px]
-                  leading-[20px]
-                  font-bold
-
-                  text-white
-                  bg-black
-                  no-underline
-                "
-              >
-                Research Notes
-              </a>
-            </li>
-
-          </ul>
-
-        </nav>
-
-      </div>
-
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./index.html">Rohan Dhiman</a>
+      <nav aria-label="Main"><ul class="topnav"><li><a href="./index.html">Home</a></li><li><a href="./research-notes.html" aria-current="page">Research Notes</a></li></ul></nav>
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
-
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile"><a href="./index.html">Home</a><a href="./publication.html">Publications</a><a href="./research-notes.html" aria-current="page">Research Notes</a></nav>
   </header>
 
+  <main class="wrap" id="top">
+    <div class="banner" aria-hidden="true"></div>
+    <div class="content">
+      <h1>Research Notes</h1>
+      <hr class="lead-rule" />
 
-  <!-- Research Notes Content -->
-  <main class="max-w-[1200px] mx-auto px-[20px] py-12">
+      <article class="note" id="time-invariant">
+        <h2>Sign-Invariant Mixture-of-Experts for Time-Series Foundation Models</h2>
+        <p class="meta">Lexsi Labs &middot; 2026 &middot; Status: in progress</p>
+        <p>
+          Working material for my current research on sign-invariant Mixture-of-Experts (MoE) models for time-series foundation models: the architecture, the baseline setup and the slides.
+        </p>
 
-    <h1 class="text-3xl font-bold">
-      Research Notes
-    </h1>
+        <h3>Architecture</h3>
+        <button type="button" class="zoom" data-src="./assets/architecture.png" aria-label="Enlarge architecture diagram">
+              <span class="ph">Architecture diagram<br />(add assets/architecture.png)</span>
+              <img src="./assets/architecture.png" alt="Architecture diagram: sign-invariant Mixture-of-Experts for time-series foundation models" onerror="this.style.display='none'" />
+            </button>
+        <p class="caption">Click the diagram to enlarge. Press Esc to close.</p>
 
+        
+        <h3>Slides</h3>
+        <div class="slides">
+          <div class="ph">Slides appear here once assets/time-invariant.pptx is uploaded to the live site.</div>
+          <iframe data-pptx="./assets/time-invariant.pptx" title="Time-invariant research slides" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <p class="caption"><a class="btn" href="./assets/time-invariant.pptx" download>Download slides (PPT)</a></p>
+      </article>
+    </div>
   </main>
 
-</body>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Rohan Dhiman</span>
+      <nav aria-label="Footer">
+        <a href="https://github.com/iamrohandhiman" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://lexsi.ai/resources/research-papers" target="_blank" rel="noopener noreferrer">Lexsi Labs</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+(function () {
+  var $ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  /* secondary nav (home page only) */
+  var links = $("#subnav a");
+  if (links.length) {
+    var select = function (id) { links.forEach(function (a) { a.classList.toggle("selected", a.getAttribute("href") === "#" + id); }); };
+    links.forEach(function (a) { a.addEventListener("click", function () { select(a.getAttribute("href").slice(1)); }); });
+    var sections = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+    var onScroll = function () {
+      var y = window.scrollY + 140, cur = sections[0] && sections[0].id;
+      sections.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = sections[sections.length - 1].id;
+      if (cur) select(cur);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* profile carousel */
+  var pimg = document.getElementById("profileImage");
+  if (pimg) {
+    var imgs = ["./assets/Profile1.png", "./assets/Profile2.png"], i = 0;
+    var show = function (n) { i = (n + imgs.length) % imgs.length; pimg.src = imgs[i]; };
+    document.getElementById("prevBtn").addEventListener("click", function () { show(i - 1); });
+    document.getElementById("nextBtn").addEventListener("click", function () { show(i + 1); });
+  }
+
+  /* mobile menu */
+  var btn = document.getElementById("menuBtn"), menu = document.getElementById("mobileMenu");
+  var setMenu = function (open) { menu.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); };
+  btn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("click", function (e) { if (!menu.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
+
+  /* Google Drive videos: put the file ID in data-drive-id; empty ID keeps the "coming soon" panel */
+  $("iframe[data-drive-id]").forEach(function (f) {
+    var id = (f.getAttribute("data-drive-id") || "").trim(), soon = f.parentNode.querySelector(".soon");
+    if (id) { f.src = "https://drive.google.com/file/d/" + id + "/preview"; if (soon) soon.style.display = "none"; }
+    else { f.style.display = "none"; }
+  });
+
+  /* slides: Office viewer needs a public URL, so only wire it up on a deployed site */
+  $("iframe[data-pptx]").forEach(function (f) {
+    if (!/^https?:$/.test(location.protocol) || /^(localhost|127\.|\[::1\])/.test(location.hostname)) { f.style.display = "none"; return; }
+    f.src = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(new URL(f.getAttribute("data-pptx"), location.href).href);
+  });
+
+  /* image lightbox */
+  var lb = document.createElement("div");
+  lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Enlarged image");
+  lb.innerHTML = '<button type="button" class="close" aria-label="Close">&times;</button><img alt="">';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector("img"), closeBtn = lb.querySelector(".close"), opener = null;
+  var openLb = function (src, alt, from) { lbImg.src = src; lbImg.alt = alt || ""; lb.classList.add("open"); document.body.style.overflow = "hidden"; opener = from; closeBtn.focus(); };
+  var closeLb = function () { lb.classList.remove("open"); document.body.style.overflow = ""; if (opener) opener.focus(); };
+  lb.addEventListener("click", closeLb);
+  $(".zoom").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var im = b.querySelector("img");
+      if (!im || im.style.display === "none") return;
+      openLb(b.getAttribute("data-src") || im.src, im.alt, b);
+    });
+  });
+  $("a.zoom-link").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); openLb(a.getAttribute("href"), a.getAttribute("data-alt"), a); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    setMenu(false); if (lb.classList.contains("open")) closeLb();
+  });
+})();
+</script>
+</body>
 </html>
