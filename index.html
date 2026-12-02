@@ -1,25 +1,13 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>Rohan Dhiman</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-      /*
-        ============================================================
-        SECONDARY NAVIGATION
-        ============================================================
-      */
-
       .secondary-nav-link:not(.selected):hover {
         border-bottom-width: 3px !important;
         border-bottom-color: rgba(0, 136, 204, 0.25) !important;
@@ -33,190 +21,139 @@
         opacity: 1 !important;
       }
 
-
-      /*
-        ============================================================
-        MAIN CONTENT BACKGROUND IMAGE
-        ============================================================
-      */
-
       .main-content {
         position: relative;
       }
 
       .name-banner {
         position: absolute;
-
         top: 0;
         left: 0;
-
         width: 100%;
         height: 73px;
-
         background-image: url("./assets/banner.png");
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-
         z-index: 0;
-
         pointer-events: none;
       }
-
-
-      /*
-        ============================================================
-        KEEP ALL EXISTING CONTENT ABOVE THE IMAGE
-        ============================================================
-      */
 
       .content-layer {
         position: relative;
         z-index: 2;
       }
 
-
-      /*
-        ============================================================
-        PROFILE IMAGE CAROUSEL
-        ============================================================
-      */
-
       .profile-carousel {
         position: relative;
         float: left;
-
         width: 200px;
         height: 200px;
-
         max-width: 100%;
-
-        margin-top: 0;
-        margin-left: 0;
-        margin-right: 20px;
-        margin-bottom: 10px;
-
+        margin: 0 20px 10px 0;
         box-sizing: border-box;
-
         border: 1px solid #222222;
-        border-style: solid;
-
         box-shadow: 2px 2px 8px 0 rgba(0, 0, 0, 0.5);
-
         overflow: hidden;
       }
 
-
-      /*
-        Actual profile image
-      */
-
       .profile-carousel img {
         display: block;
-
         width: 100%;
         height: 100%;
-
         object-fit: cover;
       }
 
-
-      /*
-        ============================================================
-        CAROUSEL ARROWS
-        ============================================================
-      */
-
       .carousel-arrow {
         position: absolute;
-
         bottom: 5px;
-
         z-index: 10;
-
         display: block;
-
         padding: 0;
         margin: 0;
-
         border: 0;
         background: transparent;
-
         color: #ffffff;
-
         font-family: Arial, Helvetica, sans-serif;
         font-size: 30px;
         font-weight: bold;
         line-height: 28px;
-
-        text-shadow:
-          0 1px 2px rgba(0, 0, 0, 0.45);
-
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
         cursor: pointer;
-
         width: auto;
         height: auto;
-
         transition: opacity 0.15s ease;
       }
-
-
-      /*
-        Left arrow
-      */
 
       .carousel-arrow.left {
         left: 10px;
       }
 
-
-      /*
-        Right arrow
-      */
-
       .carousel-arrow.right {
         right: 10px;
       }
-
-
-      /*
-        Hover
-      */
 
       .carousel-arrow:hover {
         opacity: 0.75;
       }
 
-
-      /*
-        ============================================================
-        LEXSI LABS
-        ============================================================
-      */
-
       .lexsi-labs {
         display: flex;
         align-items: center;
-
         margin-top: 18px;
       }
 
       .lexsi-labs-logo {
         height: 30px;
-
         object-fit: contain;
-
         display: block;
       }
 
+      .lexsi-labs a {
+        display: inline-block;
+        cursor: pointer;
+      }
 
-      /*
-        ============================================================
-        MOBILE / TABLET
-        ============================================================
-      */
+      .mobile-menu {
+        display: none;
+      }
+
+      .mobile-menu.open {
+        display: block;
+      }
+
+      .bio-links {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+
+      .bio-links a {
+        color: #0088cc !important;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .bio-links a:hover {
+        color: #005580 !important;
+        text-decoration: underline;
+      }
+
+      .news-link {
+        color: #0088cc !important;
+        text-decoration: none !important;
+        font-weight: normal !important;
+        cursor: pointer;
+      }
+
+      .news-link:hover {
+        color: #005580 !important;
+        text-decoration: underline !important;
+      }
 
       @media (max-width: 767px) {
+        .mobile-content-padding {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
 
         .carousel-arrow {
           opacity: 1;
@@ -229,289 +166,262 @@
 
         .name-banner {
           height: 73px;
+          left: 0;
+          width: 100%;
         }
 
+        .secondary-nav-scroll {
+          overflow-x: auto;
+          overflow-y: hidden;
+          white-space: nowrap;
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: none;
+        }
+
+        .secondary-nav-scroll::-webkit-scrollbar {
+          display: none;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .mobile-menu {
+          display: none !important;
+        }
+      }
+
+      @font-face {
+        font-family: "Helvetica Neue";
+        src: url("./assets/HelveticaNeueCyr-Medium.woff") format("woff");
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+      }
+
+      html,
+      body,
+      body * {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
       }
     </style>
   </head>
 
-
   <body class="bg-white text-neutral-900 pt-[40px]">
+    <!-- PRIMARY DARK NAVBAR -->
 
-
-    <!-- =========================================================
-         PRIMARY DARK NAVBAR
-         ========================================================= -->
-
-    <header
-      class="fixed top-0 left-0 right-0 z-50 h-[40px] bg-[#171717]"
-    >
-
+    <header class="fixed top-0 left-0 right-0 z-[200] h-[40px] bg-[#171717]">
       <div class="max-w-[1200px] mx-auto h-full">
-
         <div
-          class="flex items-center h-full"
+          class="hidden md:flex items-center h-full"
           style="transform: translateY(-1px)"
         >
-
-          <!-- Brand -->
-
           <a
             href="./index.html"
-            class="flex items-center h-full pl-0 pr-[20px] font-[Helvetica,Arial,sans-serif] text-[20px] leading-[20px] font-bold text-[#999999] no-underline whitespace-nowrap"
+            class="flex items-center h-full pl-0 pr-[20px] font-[Inter,Arial,sans-serif] text-[20px] leading-[20px] font-bold text-[#999999] no-underline whitespace-nowrap"
           >
             Rohan Dhiman
           </a>
 
-
-          <!-- Navigation -->
-
           <nav class="h-full">
-
             <ul class="flex items-center h-full m-0 p-0 list-none">
-
-              <!-- Home -->
-
               <li class="h-full">
-
                 <a
                   href="./index.html"
-                  class="flex items-center h-full px-[12px] font-[Helvetica,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-white bg-black no-underline"
+                  class="flex items-center h-full px-[12px] font-[Inter,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-white bg-black no-underline"
                 >
                   Home
                 </a>
-
               </li>
 
-
-              <!-- Publications -->
-
               <li class="h-full">
-
                 <a
                   href="./publication.html"
-                  class="flex items-center h-full px-[12px] font-[Helvetica,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
+                  class="flex items-center h-full px-[12px] font-[Inter,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
                 >
                   Publications
                 </a>
-
               </li>
 
-
-              <!-- Research Notes -->
-
               <li class="h-full">
-
                 <a
                   href="./research-notes.html"
-                  class="flex items-center h-full px-[12px] font-[Helvetica,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
+                  class="flex items-center h-full px-[12px] font-[Inter,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
                 >
                   Research Notes
                 </a>
-
               </li>
-
             </ul>
-
           </nav>
-
         </div>
 
-      </div>
+        <!-- MOBILE NAVBAR -->
 
+        <div
+          class="flex md:hidden items-center justify-between h-full px-[16px]"
+        >
+          <a
+            href="./index.html"
+            class="flex items-center h-full font-[Inter,Arial,sans-serif] text-[18px] leading-[20px] font-bold text-[#999999] no-underline whitespace-nowrap"
+          >
+            Rohan Dhiman
+          </a>
+
+          <button
+            id="mobileMenuButton"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            class="flex flex-col justify-center items-center w-[36px] h-[36px] p-0 m-0 border-0 bg-transparent cursor-pointer"
+          >
+            <span class="block w-[22px] h-[2px] bg-[#999999] mb-[5px]"></span>
+            <span class="block w-[22px] h-[2px] bg-[#999999] mb-[5px]"></span>
+            <span class="block w-[22px] h-[2px] bg-[#999999]"></span>
+          </button>
+        </div>
+
+        <!-- MOBILE DROPDOWN MENU -->
+
+        <div
+          id="mobileMenu"
+          class="mobile-menu absolute left-0 right-0 top-[40px] bg-[#171717] border-t border-[#292929] shadow-lg"
+        >
+          <nav>
+            <ul class="m-0 p-0 list-none">
+              <li>
+                <a
+                  href="./index.html"
+                  class="block px-[20px] py-[12px] font-[Inter,Arial,sans-serif] text-[14px] font-bold text-white bg-black no-underline"
+                >
+                  Home
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="./publication.html"
+                  class="block px-[20px] py-[12px] font-[Inter,Arial,sans-serif] text-[14px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
+                >
+                  Publications
+                </a>
+              </li>
+
+              <li>
+                <a
+                  href="./research-notes.html"
+                  class="block px-[20px] py-[12px] font-[Inter,Arial,sans-serif] text-[14px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
+                >
+                  Research Notes
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
     </header>
 
-
-
-    <!-- =========================================================
-         SECONDARY WHITE NAVBAR
-         ========================================================= -->
+    <!-- SECONDARY WHITE NAVBAR -->
 
     <div
-      class="sticky top-[40px] z-[99] block w-full box-border bg-white border-b border-[#e5e5e5] border-solid font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] leading-[18px] m-0 py-[6px] px-0 text-[#333333]"
-      style="
-        height: 46px;
-        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
-      "
+      class="sticky top-[40px] z-[99] block w-full box-border bg-white border-b border-[#e5e5e5] border-solid font-[Inter,Arial,sans-serif] text-[13px] leading-[18px] m-0 py-[6px] px-0 text-[#333333]"
+      style="height: 46px; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04)"
     >
-
       <div class="max-w-[1200px] mx-auto h-full">
-
         <nav class="h-full">
+          <div class="secondary-nav-scroll h-full">
+            <ul
+              id="secondaryNav"
+              class="flex items-center h-full m-0 p-0 list-none"
+            >
+              <li class="h-full flex-shrink-0">
+                <a
+                  href="#bio"
+                  class="secondary-nav-link selected inline-block box-border bg-[rgba(0,136,204,0.06)] border-b-[3px] border-[#0088cc] border-solid text-[#005f8f] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+                >
+                  Bio
+                </a>
+              </li>
 
-          <ul
-            id="secondaryNav"
-            class="flex items-center h-full m-0 p-0 list-none"
-          >
+              <li class="h-full flex-shrink-0">
+                <a
+                  href="#news"
+                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+                >
+                  News
+                </a>
+              </li>
 
-            <!-- BIO -->
+              <li class="h-full flex-shrink-0">
+                <a
+                  href="#research"
+                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+                >
+                  Research
+                </a>
+              </li>
 
-            <li class="h-full">
+              <li class="h-full flex-shrink-0">
+                <a
+                  href="#services"
+                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+                >
+                  Services
+                </a>
+              </li>
 
-              <a
-                href="#bio"
-                class="secondary-nav-link selected inline-block box-border bg-[rgba(0,136,204,0.06)] border-b-[3px] border-[#0088cc] border-solid text-[#005f8f] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-              >
-                Bio
-              </a>
+              <li class="h-full flex-shrink-0">
+                <a
+                  href="#awards"
+                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+                >
+                  Awards
+                </a>
+              </li>
 
-            </li>
-
-
-            <!-- NEWS -->
-
-            <li class="h-full">
-
-              <a
-                href="#news"
-                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-              >
-                News
-              </a>
-
-            </li>
-
-
-            <!-- RESEARCH -->
-
-            <li class="h-full">
-
-              <a
-                href="#research"
-                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-              >
-                Research
-              </a>
-
-            </li>
-
-
-            <!-- SERVICES -->
-
-            <li class="h-full">
-
-              <a
-                href="#services"
-                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-              >
-                Services
-              </a>
-
-            </li>
-
-
-            <!-- AWARDS -->
-
-            <li class="h-full">
-
-              <a
-                href="#awards"
-                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-              >
-                Awards
-              </a>
-
-            </li>
-
-
-            <!-- MISCS -->
-
-            <li class="h-full">
-
-              <a
-                href="#miscs"
-                class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-              >
-                Miscs.
-              </a>
-
-            </li>
-
-          </ul>
-
+              <li class="h-full flex-shrink-0">
+                <a
+                  href="#miscs"
+                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
+                >
+                  Miscs.
+                </a>
+              </li>
+            </ul>
+          </div>
         </nav>
-
       </div>
-
     </div>
 
+    <!-- HOME CONTENT -->
 
-
-    <!-- =========================================================
-         HOME CONTENT
-         ========================================================= -->
-
-    <main class="main-content max-w-[1200px] mx-auto">
-
-
-      <!-- =======================================================
-           WIDE BACKGROUND IMAGE
-           ======================================================= -->
-
+    <main class="main-content max-w-[1200px] mx-auto mobile-content-padding">
       <div class="name-banner"></div>
-
-
-
-      <!-- =======================================================
-           EXISTING CONTENT
-           ======================================================= -->
 
       <div
         class="content-layer grid grid-cols-1 xl:grid-cols-[832px_minmax(0,1fr)] gap-[30px] items-start"
       >
-
-
-        <!-- =====================================================
-             LEFT COLUMN
-             ===================================================== -->
+        <!-- LEFT COLUMN -->
 
         <section class="min-w-0">
-
-
-          <!-- =================================================
-               NAME + DIVIDER
-               ================================================= -->
-
           <div class="py-[20px]">
-
             <h1
-              class="m-0 text-left font-[Helvetica,Arial,sans-serif] text-[32px] leading-[38px] font-bold text-[#222222]"
+              class="m-0 text-left font-[Inter,Arial,sans-serif] text-[32px] leading-[38px] font-bold text-[#222222]"
             >
               Rohan Dhiman
             </h1>
 
-
-            <hr
-              class="mt-[14px] mb-0 border-0 border-t border-[#e5e5e5]"
-            />
-
+            <hr class="mt-[14px] mb-0 border-0 border-t border-[#e5e5e5]" />
           </div>
 
-
-
-          <!-- =================================================
-               BIO CONTENT
-               ================================================= -->
+          <!-- BIO CONTENT -->
 
           <div
-            class="font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
+            class="font-[Inter,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
           >
-
-
-            <!-- =================================================
-                 PROFILE IMAGE CAROUSEL
-                 ================================================= -->
-
             <div class="profile-carousel">
-
               <img
                 id="profileImage"
                 src="./assets/Profile1.png"
                 alt="Rohan Dhiman"
               />
-
-
-              <!-- LEFT ARROW -->
 
               <button
                 type="button"
@@ -522,9 +432,6 @@
                 &lt;
               </button>
 
-
-              <!-- RIGHT ARROW -->
-
               <button
                 type="button"
                 class="carousel-arrow right"
@@ -533,203 +440,565 @@
               >
                 &gt;
               </button>
-
             </div>
 
+            <p class="m-0 bio-links">
+              I'm an incoming MSCS student at
 
+              <a
+                href="https://cims.nyu.edu/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >NYU Courant Institute of Mathematical Sciences</a
+              >, advised by
 
-            <!-- =================================================
-                 INTRODUCTORY TEXT
-                 ================================================= -->
+              <a
+                href="https://scholar.google.com/citations?user=YcdbfSgAAAAJ&hl=es"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Mohamed Bouadi</a
+              >. I work at
 
-            <p class="m-0">
+              <a
+                href="https://lexsi.ai/resources/research-papers"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Lexsi Labs</a
+              >, researching tabular and time-series foundation models and open
+              problems in artificial intelligence. I completed my B.E. in
+              Computer Engineering at
 
-              I am a researcher and software engineer interested in machine
-              learning, data systems, and artificial intelligence. My work
-              focuses on building scalable systems and exploring machine
-              learning methods for real-world problems. I am particularly
-              interested in foundation models, causal learning, representation
-              learning, and robust machine learning. I am currently pursuing my
-              Master's degree in Computer Science at New York University.
-              Previously, I studied Computer Engineering at Thakur College of
-              Engineering and Technology, Mumbai. My work spans both
-              engineering and research, with experience building production
-              backend systems as well as experimenting with modern machine
-              learning techniques.
+              <a
+                href="https://www.tcetmumbai.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Thakur College of Engineering and Technology</a
+              >, affiliated with the
 
+              <a
+                href="https://mu.ac.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >University of Mumbai</a
+              >, advised by Prof.
+
+              <a
+                href="https://scholar.google.com/citations?user=NmeCY4oAAAAJ&hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Veena Kulkarni</a
+              >
+
+              and Prof. Sudhir Mundra.
             </p>
 
-
-            <!-- =================================================
-                 LEXSI LABS
-                 ================================================= -->
-
             <div class="lexsi-labs">
-
-              <img
-                src="./assets/lexsi_labs_logo.svg"
-                alt="Lexsi Labs"
-                class="lexsi-labs-logo"
-              />
-
+              <a
+                href="https://lexsi.ai/resources/research-papers"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Lexsi Labs research papers"
+              >
+                <img
+                  src="./assets/lexsi_labs_logo.svg"
+                  alt="Lexsi Labs"
+                  class="lexsi-labs-logo"
+                />
+              </a>
             </div>
-
-
-            <!-- Clear float -->
 
             <div class="clear-both"></div>
 
-          </div>
+            <hr class="mt-[1px] mb-[18px] border-0 border-t border-[#e5e5e5]" />
 
+            <div
+              id="research-interests"
+              class="font-[Inter,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
+            >
+              <p class="m-0 mb-[14px] bio-links">
+                <span class="font-normal">
+                  Research Interests (<a
+                    href="#research-interests"
+                    class="research-visualization-link"
+                    >Visualization</a
+                  >):
+                </span>
+
+                Foundation Models (Tabular &amp; Time Series); In-Context
+                Learning; Mixture-of-Experts; Memory-Augmented and Looped
+                Transformers; Synthetic Data &amp; Generative Priors;
+                Representation &amp; Causal Learning; Equivariance &amp;
+                Symmetry-Preserving Learning; Generalization &amp; Robustness;
+                Uncertainty Quantification; Scalable Learning Systems;
+                Large-Scale Pretraining &amp; Evaluation.
+              </p>
+
+              <p
+                class="m-0"
+                style="
+                  font-family: Inter, Arial, sans-serif;
+                  font-size: 13px;
+                  line-height: 18px;
+                  color: #333333;
+                "
+              >
+                My current research focuses on building
+                <strong
+                  >sign-invariant Mixture-of-Experts (MoE) models for
+                  time-series foundation models</strong
+                >. I also explore curiosity-driven projects that help me deepen
+                my understanding and expand my knowledge.
+              </p>
+
+              <hr
+                class="mt-[18px] mb-[18px] border-0 border-t border-[#e5e5e5]"
+              />
+
+              <!-- NEWS -->
+
+              <section id="news" class="mt-[0px] mb-[24px]">
+                <h2
+                  class="m-0 mb-[12px] text-[25px] leading-[30px] font-bold text-[#222222]"
+                >
+                  News
+                </h2>
+
+                <ul
+                  class="m-0 pl-[18px] space-y-[3px] text-[12px] leading-[18px] text-[#333333]"
+                >
+                  <li>
+                    <strong>Oct. 2026:</strong>
+                    Joined
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/d5eSkdb5"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Lexsi Labs</a
+                    >
+                    as a Research Intern, working on foundation models and open
+                    problems in frontier AI.
+                  </li>
+
+                  <li>
+                    <strong>Apr. 2026:</strong>
+                    Selected among the
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/dbgwcTEY"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Top 12 teams</a
+                    >
+                    out of 5,000+ participants at India Innovates 2026,
+                    advancing to ministry evaluation at Bharat Mandapam.
+                  </li>
+
+                  <li>
+                    <strong>Apr. 2026:</strong>
+                    Celebrated my
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/dbgwcTEY"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >11th hackathon win</a
+                    >!
+                  </li>
+
+                  <li>
+                    <strong>Apr. 2026:</strong>
+                    Another win at
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/dpyCay2c"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Hackanova 5.0</a
+                    >, building an AI-powered system for discovering and
+                    applying to government schemes using sub-7B models.
+                  </li>
+
+                  <li>
+                    <strong>Dec. 2025:</strong>
+                    Recognized among the
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/dpyCay2c"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Top 15 ideas nationwide</a
+                    >
+                    at IIM Ahmedabad's Masterplan – The Red Brick Summit 2025.
+                  </li>
+
+                  <li>
+                    <strong>Dec. 2025:</strong>
+                    Secured
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/dZSK46hw"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >2nd place</a
+                    >
+                    at IEEE SPIT AIRAVAT Hackathon.
+                  </li>
+
+                  <li>
+                    <strong>2025:</strong>
+                    Won
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/dZSK46hw"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >1st prize</a
+                    >
+                    at COGNITIA – Code the Future with AI/ML.
+                  </li>
+
+                  <li>
+                    <strong>Mar. 2025:</strong>
+                    Secured
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/dZSK46hw"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >1st place</a
+                    >
+                    at Hack2Infinity 2025, a 24-hour national-level hackathon.
+                  </li>
+
+                  <li>
+                    <strong>2025:</strong>
+                    Secured
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/d_9Q2iqE"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Runner-Up</a
+                    >
+                    at Softlink Global × IIT Bombay Logithon, among 250+ teams.
+                  </li>
+
+                  <li>
+                    <strong>2024:</strong>
+                    Presented at
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/d_9Q2iqE"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Udyamitsav, IIT Jammu</a
+                    >, pitching our venture to investors and industry leaders.
+                  </li>
+
+                  <li>
+                    <strong>2025:</strong>
+                    Won the Web/App domain and ranked among the
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/d_9Q2iqE"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Top 5 teams</a
+                    >
+                    at LOC 7.0, DJ Sanghvi.
+                  </li>
+
+                  <li>
+                    <strong>2024:</strong>
+                    Won
+                    <a
+                      class="news-link"
+                      href="https://lnkd.in/p/d_9Q2iqE"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >1st prize</a
+                    >
+                    at HACK'NDORE, presenting our solution to the Indore
+                    Municipal Corporation.
+                  </li>
+                </ul>
+              </section>
+
+              <hr
+                class="mt-[18px] mb-[18px] border-0 border-t border-[#e5e5e5]"
+              />
+
+              <!-- SELECTED RESEARCH WORKS / PROJECTS -->
+
+              <section id="selected-research-works" class="mt-[26px] mb-[24px]">
+                <h2
+                  class="m-0 mb-[14px] text-[25px] leading-[30px] font-bold text-[#222222]"
+                >
+                  Selected Research Works / Projects
+                </h2>
+
+                <!-- DIAGONALS PROJECT CARD -->
+
+                <article
+                  class="flex flex-col sm:flex-row items-stretch gap-[18px] w-full p-[14px] border border-[#e5e5e5] rounded-[6px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+                >
+                  <!-- GOOGLE DRIVE VIDEO: CROPPED PREVIEW HEADER -->
+                  <div
+                    class="w-full sm:w-[440px] shrink-0 aspect-video overflow-hidden rounded-[4px] bg-black border border-[#dedede] relative"
+                  >
+                    <iframe
+                      src="https://drive.google.com/file/d/1Y6O7SHZtNWbOFXnXG-GVIoUEhQrk4g55/preview?autoplay=1&mute=1"
+                      class="absolute left-0 w-full border-0"
+                      style="top: -80px; height: calc(100% + 80px)"
+                      allow="autoplay; fullscreen"
+                      allowfullscreen
+                      title="Diagonals - News Intelligence Platform"
+                    ></iframe>
+                  </div>
+
+                  <!-- PROJECT DETAILS -->
+
+                  <div
+                    class="flex min-w-0 flex-1 flex-col items-start py-[2px]"
+                  >
+                    <div
+                      class="mb-[7px] text-[11px] leading-[15px] font-semibold uppercase tracking-[0.09em] text-[#777777]"
+                    >
+                      Featured project
+                    </div>
+
+                    <h3
+                      class="m-0 mb-[7px] text-[18px] leading-[23px] font-semibold text-[#222222]"
+                    >
+                      Diagonals: News Intelligence Platform
+                    </h3>
+
+                    <p
+                      class="m-0 mb-[5px] text-[13px] leading-[19px] text-[#444444]"
+                    >
+                      Google AdMob <span class="text-[#aaaaaa]">·</span> 2025
+                    </p>
+
+                    <p
+                      class="m-0 mb-[12px] text-[12px] leading-[18px] text-[#666666]"
+                    >
+                      Rohan Dhiman* <span class="text-[#aaaaaa]">·</span>
+                      Sachin Gupta*
+                    </p>
+
+                    <!-- YELLOW PROJECT LABEL -->
+
+                    <div
+                      class="flex h-[55px] w-[180px] items-center justify-center rounded-[3px] border border-[#e5d36a] bg-[#fff3b0] px-[10px] text-center"
+                    >
+                      <span
+                        class="text-[11px] leading-[15px] font-semibold tracking-[0.07em] text-[#665719]"
+                      >
+                        SIDE PROJECT
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              </section>
+            </div>
+          </div>
         </section>
 
-
-
-        <!-- =====================================================
-             RIGHT COLUMN
-             ===================================================== -->
+        <!-- RIGHT COLUMN -->
 
         <aside
-          class="w-full min-h-[20px] box-border bg-[rgb(245,245,245)] border border-[rgba(0,0,0,0.05)] rounded-[4px] shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.05)] mt-[10px] mb-[20px] px-[19px] py-[19px] font-[Helvetica Neue,Helvetica,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
-        >
-        </aside>
-
+          class="w-full min-h-[20px] box-border bg-[rgb(245,245,245)] border border-[rgba(0,0,0,0.05)] rounded-[4px] shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.05)] mt-[10px] mb-[20px] px-[19px] py-[19px] font-[Inter,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
+        ></aside>
       </div>
-
     </main>
 
-
-
-    <!-- =========================================================
-         JAVASCRIPT
-         ========================================================= -->
+    <!-- JAVASCRIPT -->
 
     <script>
-
       /*
-        ============================================================
         SECONDARY NAVIGATION
-        ============================================================
       */
 
-      const navLinks = document.querySelectorAll(
-        ".secondary-nav-link"
-      );
-
+      const navLinks = document.querySelectorAll(".secondary-nav-link");
 
       navLinks.forEach((link) => {
-
         link.addEventListener("click", function () {
-
-          /*
-            Reset all navigation items
-          */
-
           navLinks.forEach((item) => {
-
             item.classList.remove(
               "selected",
               "bg-[rgba(0,136,204,0.06)]",
               "border-[#0088cc]",
               "border-b-[3px]",
-              "text-[#005f8f]"
+              "text-[#005f8f]",
             );
-
 
             item.classList.add(
               "bg-transparent",
               "border-[rgba(0,0,0,0)]",
               "border-b-[2px]",
-              "text-[#0088cc]"
+              "text-[#0088cc]",
             );
-
           });
-
-
-          /*
-            Apply selected styling
-          */
 
           this.classList.remove(
             "bg-transparent",
             "border-[rgba(0,0,0,0)]",
             "border-b-[2px]",
-            "text-[#0088cc]"
+            "text-[#0088cc]",
           );
-
 
           this.classList.add(
             "selected",
             "bg-[rgba(0,136,204,0.06)]",
             "border-[#0088cc]",
             "border-b-[3px]",
-            "text-[#005f8f]"
+            "text-[#005f8f]",
           );
-
         });
-
       });
 
-
-
       /*
-        ============================================================
         PROFILE IMAGE CAROUSEL
-        ============================================================
       */
 
-      const profileImages = [
-        "./assets/Profile1.png",
-        "./assets/Profile2.png"
-      ];
-
+      const profileImages = ["./assets/Profile1.png", "./assets/Profile2.png"];
 
       let currentProfile = 0;
 
-
-      const profileImage =
-        document.getElementById("profileImage");
-
-
-      /*
-        Display a particular profile image
-      */
+      const profileImage = document.getElementById("profileImage");
 
       function showProfile(index) {
+        currentProfile = (index + profileImages.length) % profileImages.length;
 
-        currentProfile =
-          (index + profileImages.length) %
-          profileImages.length;
-
-
-        profileImage.src =
-          profileImages[currentProfile];
-
+        profileImage.src = profileImages[currentProfile];
       }
-
-
-      /*
-        Previous image
-      */
 
       function previousProfile() {
-
         showProfile(currentProfile - 1);
-
       }
-
-
-      /*
-        Next image
-      */
 
       function nextProfile() {
-
         showProfile(currentProfile + 1);
-
       }
 
+      /*
+        MOBILE HAMBURGER MENU
+      */
+
+      const mobileMenuButton = document.getElementById("mobileMenuButton");
+
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      mobileMenuButton.addEventListener("click", function () {
+        const isOpen = mobileMenu.classList.toggle("open");
+
+        mobileMenuButton.setAttribute(
+          "aria-expanded",
+          isOpen ? "true" : "false",
+        );
+      });
+
+      /*
+        CLOSE MOBILE MENU AFTER SELECTING A LINK
+      */
+
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", function () {
+          mobileMenu.classList.remove("open");
+
+          mobileMenuButton.setAttribute("aria-expanded", "false");
+        });
+      });
     </script>
 
+    <!-- HELVETICA NEUE FONT DIAGNOSTICS -->
+
+    <script>
+      (async function verifyHelveticaNeue() {
+        console.log(
+          "%c HELVETICA NEUE FONT VERIFICATION ",
+          "background:#171717;color:#fff;padding:6px 12px;font-weight:bold;",
+        );
+
+        if (!document.fonts) {
+          console.error("Font Loading API is not supported in this browser.");
+          return;
+        }
+
+        try {
+          const loadedFaces = await document.fonts.load(
+            '500 13px "Helvetica Neue"',
+          );
+
+          await document.fonts.ready;
+
+          console.log("Requested Helvetica Neue font faces:", loadedFaces);
+        } catch (error) {
+          console.error("Error while loading Helvetica Neue:", error);
+        }
+
+        const fontFaces = [...document.fonts].filter(
+          (face) =>
+            face.family.replaceAll('"', "").toLowerCase() === "helvetica neue",
+        );
+
+        console.log("Helvetica Neue font faces found:", fontFaces.length);
+
+        console.table(
+          fontFaces.map((face) => ({
+            family: face.family,
+            weight: face.weight,
+            style: face.style,
+            status: face.status,
+          })),
+        );
+
+        const samples = [
+          ["Body", document.body],
+          ["Main heading", document.querySelector("h1")],
+          ["Bio paragraph", document.querySelector(".bio-links")],
+          [
+            "Research paragraph",
+            document.querySelector("#research-interests p:last-child"),
+          ],
+          ["Navigation", document.querySelector(".secondary-nav-link")],
+        ];
+
+        console.table(
+          samples.map(([name, element]) => {
+            if (!element) {
+              return { element: name, result: "Element not found" };
+            }
+
+            const style = getComputedStyle(element);
+
+            return {
+              element: name,
+              computedFontFamily: style.fontFamily,
+              fontSize: style.fontSize,
+              fontWeight: style.fontWeight,
+            };
+          }),
+        );
+
+        const loaded = fontFaces.some((face) => face.status === "loaded");
+
+        if (loaded) {
+          console.log(
+            "%c SUCCESS: Helvetica Neue has loaded.",
+            "color:green;font-weight:bold;font-size:14px",
+          );
+        } else {
+          console.error(
+            "Helvetica Neue has NOT been confirmed as loaded. Check the Network tab for HelveticaNeueCyr-Medium.woff.",
+          );
+        }
+
+        console.log(
+          "Check DevTools → Network for the font file, and Elements → Computed → Rendered Fonts to confirm the actual rendered font.",
+        );
+      })();
+    </script>
   </body>
 </html>
