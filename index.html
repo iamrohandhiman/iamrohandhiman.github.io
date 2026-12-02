@@ -1,1262 +1,310 @@
-<<<<<<< HEAD
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rohan Dhiman</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <style>
-      .secondary-nav-link:not(.selected):hover {
-        border-bottom-width: 3px !important;
-        border-bottom-color: rgba(0, 136, 204, 0.25) !important;
-        color: #005580 !important;
-        opacity: 1 !important;
-      }
-
-      .secondary-nav-link.selected {
-        color: #005f8f !important;
-        font-weight: 700 !important;
-        opacity: 1 !important;
-      }
-
-      .main-content {
-        position: relative;
-      }
-
-      .name-banner {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 73px;
-        background-image: url("./assets/banner.png");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        z-index: 0;
-        pointer-events: none;
-      }
-
-      .content-layer {
-        position: relative;
-        z-index: 2;
-      }
-
-      .profile-carousel {
-        position: relative;
-        float: left;
-        width: 200px;
-        height: 200px;
-        max-width: 100%;
-        margin: 0 20px 10px 0;
-        box-sizing: border-box;
-        border: 1px solid #222222;
-        box-shadow: 2px 2px 8px 0 rgba(0, 0, 0, 0.5);
-        overflow: hidden;
-      }
-
-      .profile-carousel img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-
-      .carousel-arrow {
-        position: absolute;
-        bottom: 5px;
-        z-index: 10;
-        display: block;
-        padding: 0;
-        margin: 0;
-        border: 0;
-        background: transparent;
-        color: #ffffff;
-        font-family: Arial, Helvetica, sans-serif;
-        font-size: 30px;
-        font-weight: bold;
-        line-height: 28px;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-        cursor: pointer;
-        width: auto;
-        height: auto;
-        transition: opacity 0.15s ease;
-      }
-
-      .carousel-arrow.left {
-        left: 10px;
-      }
-
-      .carousel-arrow.right {
-        right: 10px;
-      }
-
-      .carousel-arrow:hover {
-        opacity: 0.75;
-      }
-
-      .lexsi-labs {
-        display: flex;
-        align-items: center;
-        margin-top: 18px;
-      }
-
-      .lexsi-labs-logo {
-        height: 30px;
-        object-fit: contain;
-        display: block;
-      }
-
-      .lexsi-labs a {
-        display: inline-block;
-        cursor: pointer;
-      }
-
-      .mobile-menu {
-        display: none;
-      }
-
-      .mobile-menu.open {
-        display: block;
-      }
-
-      .bio-links {
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-      }
-
-      .bio-links a {
-        color: #0088cc !important;
-        text-decoration: none;
-        cursor: pointer;
-      }
-
-      .bio-links a:hover {
-        color: #005580 !important;
-        text-decoration: underline;
-      }
-
-      .news-link {
-        color: #0088cc !important;
-        text-decoration: none !important;
-        font-weight: normal !important;
-        cursor: pointer;
-      }
-
-      .news-link:hover {
-        color: #005580 !important;
-        text-decoration: underline !important;
-      }
-
-      @media (max-width: 767px) {
-        .mobile-content-padding {
-          padding-left: 16px;
-          padding-right: 16px;
-        }
-
-        .carousel-arrow {
-          opacity: 1;
-        }
-
-        .profile-carousel {
-          width: 200px;
-          height: 200px;
-        }
-
-        .name-banner {
-          height: 73px;
-          left: 0;
-          width: 100%;
-        }
-
-        .secondary-nav-scroll {
-          overflow-x: auto;
-          overflow-y: hidden;
-          white-space: nowrap;
-          -webkit-overflow-scrolling: touch;
-          scrollbar-width: none;
-        }
-
-        .secondary-nav-scroll::-webkit-scrollbar {
-          display: none;
-        }
-      }
-
-      @media (min-width: 768px) {
-        .mobile-menu {
-          display: none !important;
-        }
-      }
-
-      @font-face {
-        font-family: "Helvetica Neue";
-        src: url("./assets/HelveticaNeueCyr-Medium.woff") format("woff");
-        font-style: normal;
-        font-weight: 500;
-        font-display: swap;
-      }
-
-      html,
-      body,
-      body * {
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
-      }
-    </style>
-  </head>
-
-  <body class="bg-white text-neutral-900 pt-[40px]">
-    <!-- PRIMARY DARK NAVBAR -->
-
-    <header class="fixed top-0 left-0 right-0 z-[200] h-[40px] bg-[#171717]">
-      <div class="max-w-[1200px] mx-auto h-full">
-        <div
-          class="hidden md:flex items-center h-full"
-          style="transform: translateY(-1px)"
-        >
-          <a
-            href="./index.html"
-            class="flex items-center h-full pl-0 pr-[20px] font-[Inter,Arial,sans-serif] text-[20px] leading-[20px] font-bold text-[#999999] no-underline whitespace-nowrap"
-          >
-            Rohan Dhiman
-          </a>
-
-          <nav class="h-full">
-            <ul class="flex items-center h-full m-0 p-0 list-none">
-              <li class="h-full">
-                <a
-                  href="./index.html"
-                  class="flex items-center h-full px-[12px] font-[Inter,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-white bg-black no-underline"
-                >
-                  Home
-                </a>
-              </li>
-
-              <li class="h-full">
-                <a
-                  href="./publication.html"
-                  class="flex items-center h-full px-[12px] font-[Inter,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
-                >
-                  Publications
-                </a>
-              </li>
-
-              <li class="h-full">
-                <a
-                  href="./research-notes.html"
-                  class="flex items-center h-full px-[12px] font-[Inter,Arial,sans-serif] text-[13px] leading-[20px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
-                >
-                  Research Notes
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-
-        <!-- MOBILE NAVBAR -->
-
-        <div
-          class="flex md:hidden items-center justify-between h-full px-[16px]"
-        >
-          <a
-            href="./index.html"
-            class="flex items-center h-full font-[Inter,Arial,sans-serif] text-[18px] leading-[20px] font-bold text-[#999999] no-underline whitespace-nowrap"
-          >
-            Rohan Dhiman
-          </a>
-
-          <button
-            id="mobileMenuButton"
-            type="button"
-            aria-label="Open navigation"
-            aria-expanded="false"
-            class="flex flex-col justify-center items-center w-[36px] h-[36px] p-0 m-0 border-0 bg-transparent cursor-pointer"
-          >
-            <span class="block w-[22px] h-[2px] bg-[#999999] mb-[5px]"></span>
-            <span class="block w-[22px] h-[2px] bg-[#999999] mb-[5px]"></span>
-            <span class="block w-[22px] h-[2px] bg-[#999999]"></span>
-          </button>
-        </div>
-
-        <!-- MOBILE DROPDOWN MENU -->
-
-        <div
-          id="mobileMenu"
-          class="mobile-menu absolute left-0 right-0 top-[40px] bg-[#171717] border-t border-[#292929] shadow-lg"
-        >
-          <nav>
-            <ul class="m-0 p-0 list-none">
-              <li>
-                <a
-                  href="./index.html"
-                  class="block px-[20px] py-[12px] font-[Inter,Arial,sans-serif] text-[14px] font-bold text-white bg-black no-underline"
-                >
-                  Home
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="./publication.html"
-                  class="block px-[20px] py-[12px] font-[Inter,Arial,sans-serif] text-[14px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
-                >
-                  Publications
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="./research-notes.html"
-                  class="block px-[20px] py-[12px] font-[Inter,Arial,sans-serif] text-[14px] font-bold text-[#999999] no-underline hover:bg-[#252525] hover:text-white"
-                >
-                  Research Notes
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-    </header>
-
-    <!-- SECONDARY WHITE NAVBAR -->
-
-    <div
-      class="sticky top-[40px] z-[99] block w-full box-border bg-white border-b border-[#e5e5e5] border-solid font-[Inter,Arial,sans-serif] text-[13px] leading-[18px] m-0 py-[6px] px-0 text-[#333333]"
-      style="height: 46px; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04)"
-    >
-      <div class="max-w-[1200px] mx-auto h-full">
-        <nav class="h-full">
-          <div class="secondary-nav-scroll h-full">
-            <ul
-              id="secondaryNav"
-              class="flex items-center h-full m-0 p-0 list-none"
-            >
-              <li class="h-full flex-shrink-0">
-                <a
-                  href="#bio"
-                  class="secondary-nav-link selected inline-block box-border bg-[rgba(0,136,204,0.06)] border-b-[3px] border-[#0088cc] border-solid text-[#005f8f] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-                >
-                  Bio
-                </a>
-              </li>
-
-              <li class="h-full flex-shrink-0">
-                <a
-                  href="#news"
-                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-                >
-                  News
-                </a>
-              </li>
-
-              <li class="h-full flex-shrink-0">
-                <a
-                  href="#research"
-                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-                >
-                  Research
-                </a>
-              </li>
-
-              <li class="h-full flex-shrink-0">
-                <a
-                  href="#services"
-                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-                >
-                  Services
-                </a>
-              </li>
-
-              <li class="h-full flex-shrink-0">
-                <a
-                  href="#awards"
-                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-                >
-                  Awards
-                </a>
-              </li>
-
-              <li class="h-full flex-shrink-0">
-                <a
-                  href="#miscs"
-                  class="secondary-nav-link inline-block box-border bg-transparent border-b-[2px] border-[rgba(0,0,0,0)] border-solid text-[#0088cc] cursor-pointer font-[Inter,Arial,sans-serif] text-[13px] font-normal leading-[18px] py-[6px] px-[14px] no-underline whitespace-nowrap"
-                >
-                  Miscs.
-                </a>
-              </li>
-            </ul>
-          </div>
-        </nav>
-      </div>
-    </div>
-
-    <!-- HOME CONTENT -->
-
-    <main class="main-content max-w-[1200px] mx-auto mobile-content-padding">
-      <div class="name-banner"></div>
-
-      <div
-        class="content-layer grid grid-cols-1 xl:grid-cols-[832px_minmax(0,1fr)] gap-[30px] items-start"
-      >
-        <!-- LEFT COLUMN -->
-
-        <section class="min-w-0">
-          <div class="py-[20px]">
-            <h1
-              class="m-0 text-left font-[Inter,Arial,sans-serif] text-[32px] leading-[38px] font-bold text-[#222222]"
-            >
-              Rohan Dhiman
-            </h1>
-
-            <hr class="mt-[14px] mb-0 border-0 border-t border-[#e5e5e5]" />
-          </div>
-
-          <!-- BIO CONTENT -->
-
-          <div
-            class="font-[Inter,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
-          >
-            <div class="profile-carousel">
-              <img
-                id="profileImage"
-                src="./assets/Profile1.png"
-                alt="Rohan Dhiman"
-              />
-
-              <button
-                type="button"
-                class="carousel-arrow left"
-                onclick="previousProfile()"
-                aria-label="Previous profile image"
-              >
-                &lt;
-              </button>
-
-              <button
-                type="button"
-                class="carousel-arrow right"
-                onclick="nextProfile()"
-                aria-label="Next profile image"
-              >
-                &gt;
-              </button>
-            </div>
-
-            <p class="m-0 bio-links">
-              I'm an incoming MSCS student at
-
-              <a
-                href="https://cims.nyu.edu/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >NYU Courant Institute of Mathematical Sciences</a
-              >, advised by
-
-              <a
-                href="https://scholar.google.com/citations?user=YcdbfSgAAAAJ&hl=es"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Mohamed Bouadi</a
-              >. I work at
-
-              <a
-                href="https://lexsi.ai/resources/research-papers"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Lexsi Labs</a
-              >, researching tabular and time-series foundation models and open
-              problems in artificial intelligence. I completed my B.E. in
-              Computer Engineering at
-
-              <a
-                href="https://www.tcetmumbai.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Thakur College of Engineering and Technology</a
-              >, affiliated with the
-
-              <a
-                href="https://mu.ac.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >University of Mumbai</a
-              >, advised by Prof.
-
-              <a
-                href="https://scholar.google.com/citations?user=NmeCY4oAAAAJ&hl=en"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Veena Kulkarni</a
-              >
-
-              and Prof. Sudhir Mundra.
-            </p>
-
-            <div class="lexsi-labs">
-              <a
-                href="https://lexsi.ai/resources/research-papers"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Visit Lexsi Labs research papers"
-              >
-                <img
-                  src="./assets/lexsi_labs_logo.svg"
-                  alt="Lexsi Labs"
-                  class="lexsi-labs-logo"
-                />
-              </a>
-            </div>
-
-            <div class="clear-both"></div>
-
-            <hr class="mt-[1px] mb-[18px] border-0 border-t border-[#e5e5e5]" />
-
-            <div
-              id="research-interests"
-              class="font-[Inter,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
-            >
-              <p class="m-0 mb-[14px] bio-links">
-                <span class="font-normal">
-                  Research Interests (<a
-                    href="#research-interests"
-                    class="research-visualization-link"
-                    >Visualization</a
-                  >):
-                </span>
-
-                Foundation Models (Tabular &amp; Time Series); In-Context
-                Learning; Mixture-of-Experts; Memory-Augmented and Looped
-                Transformers; Synthetic Data &amp; Generative Priors;
-                Representation &amp; Causal Learning; Equivariance &amp;
-                Symmetry-Preserving Learning; Generalization &amp; Robustness;
-                Uncertainty Quantification; Scalable Learning Systems;
-                Large-Scale Pretraining &amp; Evaluation.
-              </p>
-
-              <p
-                class="m-0"
-                style="
-                  font-family: Inter, Arial, sans-serif;
-                  font-size: 13px;
-                  line-height: 18px;
-                  color: #333333;
-                "
-              >
-                My current research focuses on building
-                <strong
-                  >sign-invariant Mixture-of-Experts (MoE) models for
-                  time-series foundation models</strong
-                >. I also explore curiosity-driven projects that help me deepen
-                my understanding and expand my knowledge.
-              </p>
-
-              <hr
-                class="mt-[18px] mb-[18px] border-0 border-t border-[#e5e5e5]"
-              />
-
-              <!-- NEWS -->
-
-              <section id="news" class="mt-[0px] mb-[24px]">
-                <h2
-                  class="m-0 mb-[12px] text-[25px] leading-[30px] font-bold text-[#222222]"
-                >
-                  News
-                </h2>
-
-                <ul
-                  class="m-0 pl-[18px] space-y-[3px] text-[12px] leading-[18px] text-[#333333]"
-                >
-                  <li>
-                    <strong>Oct. 2026:</strong>
-                    Joined
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/d5eSkdb5"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Lexsi Labs</a
-                    >
-                    as a Research Intern, working on foundation models and open
-                    problems in frontier AI.
-                  </li>
-
-                  <li>
-                    <strong>Apr. 2026:</strong>
-                    Selected among the
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/dbgwcTEY"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Top 12 teams</a
-                    >
-                    out of 5,000+ participants at India Innovates 2026,
-                    advancing to ministry evaluation at Bharat Mandapam.
-                  </li>
-
-                  <li>
-                    <strong>Apr. 2026:</strong>
-                    Celebrated my
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/dbgwcTEY"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >11th hackathon win</a
-                    >!
-                  </li>
-
-                  <li>
-                    <strong>Apr. 2026:</strong>
-                    Another win at
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/dpyCay2c"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Hackanova 5.0</a
-                    >, building an AI-powered system for discovering and
-                    applying to government schemes using sub-7B models.
-                  </li>
-
-                  <li>
-                    <strong>Dec. 2025:</strong>
-                    Recognized among the
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/dpyCay2c"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Top 15 ideas nationwide</a
-                    >
-                    at IIM Ahmedabad's Masterplan – The Red Brick Summit 2025.
-                  </li>
-
-                  <li>
-                    <strong>Dec. 2025:</strong>
-                    Secured
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/dZSK46hw"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >2nd place</a
-                    >
-                    at IEEE SPIT AIRAVAT Hackathon.
-                  </li>
-
-                  <li>
-                    <strong>2025:</strong>
-                    Won
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/dZSK46hw"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >1st prize</a
-                    >
-                    at COGNITIA – Code the Future with AI/ML.
-                  </li>
-
-                  <li>
-                    <strong>Mar. 2025:</strong>
-                    Secured
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/dZSK46hw"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >1st place</a
-                    >
-                    at Hack2Infinity 2025, a 24-hour national-level hackathon.
-                  </li>
-
-                  <li>
-                    <strong>2025:</strong>
-                    Secured
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/d_9Q2iqE"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Runner-Up</a
-                    >
-                    at Softlink Global × IIT Bombay Logithon, among 250+ teams.
-                  </li>
-
-                  <li>
-                    <strong>2024:</strong>
-                    Presented at
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/d_9Q2iqE"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Udyamitsav, IIT Jammu</a
-                    >, pitching our venture to investors and industry leaders.
-                  </li>
-
-                  <li>
-                    <strong>2025:</strong>
-                    Won the Web/App domain and ranked among the
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/d_9Q2iqE"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Top 5 teams</a
-                    >
-                    at LOC 7.0, DJ Sanghvi.
-                  </li>
-
-                  <li>
-                    <strong>2024:</strong>
-                    Won
-                    <a
-                      class="news-link"
-                      href="https://lnkd.in/p/d_9Q2iqE"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >1st prize</a
-                    >
-                    at HACK'NDORE, presenting our solution to the Indore
-                    Municipal Corporation.
-                  </li>
-                </ul>
-              </section>
-
-              <hr
-                class="mt-[18px] mb-[18px] border-0 border-t border-[#e5e5e5]"
-              />
-
-              <!-- SELECTED RESEARCH WORKS / PROJECTS -->
-
-              <section id="selected-research-works" class="mt-[26px] mb-[24px]">
-                <h2
-                  class="m-0 mb-[14px] text-[25px] leading-[30px] font-bold text-[#222222]"
-                >
-                  Selected Research Works / Projects
-                </h2>
-
-                <!-- DIAGONALS PROJECT CARD -->
-
-                <article
-                  class="flex flex-col sm:flex-row items-stretch gap-[18px] w-full p-[14px] border border-[#e5e5e5] rounded-[6px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
-                >
-                  <!-- GOOGLE DRIVE VIDEO: CROPPED PREVIEW HEADER -->
-                  <div
-                    class="w-full sm:w-[440px] shrink-0 aspect-video overflow-hidden rounded-[4px] bg-black border border-[#dedede] relative"
-                  >
-                    <iframe
-                      src="https://drive.google.com/file/d/1Y6O7SHZtNWbOFXnXG-GVIoUEhQrk4g55/preview?autoplay=1&mute=1"
-                      class="absolute left-0 w-full border-0"
-                      style="top: -80px; height: calc(100% + 80px)"
-                      allow="autoplay; fullscreen"
-                      allowfullscreen
-                      title="Diagonals - News Intelligence Platform"
-                    ></iframe>
-                  </div>
-
-                  <!-- PROJECT DETAILS -->
-
-                  <div
-                    class="flex min-w-0 flex-1 flex-col items-start py-[2px]"
-                  >
-                    <div
-                      class="mb-[7px] text-[11px] leading-[15px] font-semibold uppercase tracking-[0.09em] text-[#777777]"
-                    >
-                      Featured project
-                    </div>
-
-                    <h3
-                      class="m-0 mb-[7px] text-[18px] leading-[23px] font-semibold text-[#222222]"
-                    >
-                      Diagonals: News Intelligence Platform
-                    </h3>
-
-                    <p
-                      class="m-0 mb-[5px] text-[13px] leading-[19px] text-[#444444]"
-                    >
-                      Google AdMob <span class="text-[#aaaaaa]">·</span> 2025
-                    </p>
-
-                    <p
-                      class="m-0 mb-[12px] text-[12px] leading-[18px] text-[#666666]"
-                    >
-                      Rohan Dhiman* <span class="text-[#aaaaaa]">·</span>
-                      Sachin Gupta*
-                    </p>
-
-                    <!-- YELLOW PROJECT LABEL -->
-
-                    <div
-                      class="flex h-[55px] w-[180px] items-center justify-center rounded-[3px] border border-[#e5d36a] bg-[#fff3b0] px-[10px] text-center"
-                    >
-                      <span
-                        class="text-[11px] leading-[15px] font-semibold tracking-[0.07em] text-[#665719]"
-                      >
-                        SIDE PROJECT
-                      </span>
-                    </div>
-                  </div>
-                </article>
-              </section>
-            </div>
-          </div>
-        </section>
-
-        <!-- RIGHT COLUMN -->
-
-        <aside
-          class="w-full min-h-[20px] box-border bg-[rgb(245,245,245)] border border-[rgba(0,0,0,0.05)] rounded-[4px] shadow-[inset_0_1px_1px_0_rgba(0,0,0,0.05)] mt-[10px] mb-[20px] px-[19px] py-[19px] font-[Inter,Arial,sans-serif] text-[13px] leading-[18px] text-[#333333]"
-        ></aside>
-      </div>
-    </main>
-
-    <!-- JAVASCRIPT -->
-
-    <script>
-      /*
-        SECONDARY NAVIGATION
-      */
-
-      const navLinks = document.querySelectorAll(".secondary-nav-link");
-
-      navLinks.forEach((link) => {
-        link.addEventListener("click", function () {
-          navLinks.forEach((item) => {
-            item.classList.remove(
-              "selected",
-              "bg-[rgba(0,136,204,0.06)]",
-              "border-[#0088cc]",
-              "border-b-[3px]",
-              "text-[#005f8f]",
-            );
-
-            item.classList.add(
-              "bg-transparent",
-              "border-[rgba(0,0,0,0)]",
-              "border-b-[2px]",
-              "text-[#0088cc]",
-            );
-          });
-
-          this.classList.remove(
-            "bg-transparent",
-            "border-[rgba(0,0,0,0)]",
-            "border-b-[2px]",
-            "text-[#0088cc]",
-          );
-
-          this.classList.add(
-            "selected",
-            "bg-[rgba(0,136,204,0.06)]",
-            "border-[#0088cc]",
-            "border-b-[3px]",
-            "text-[#005f8f]",
-          );
-        });
-      });
-
-      /*
-        PROFILE IMAGE CAROUSEL
-      */
-
-      const profileImages = ["./assets/Profile1.png", "./assets/Profile2.png"];
-
-      let currentProfile = 0;
-
-      const profileImage = document.getElementById("profileImage");
-
-      function showProfile(index) {
-        currentProfile = (index + profileImages.length) % profileImages.length;
-
-        profileImage.src = profileImages[currentProfile];
-      }
-
-      function previousProfile() {
-        showProfile(currentProfile - 1);
-      }
-
-      function nextProfile() {
-        showProfile(currentProfile + 1);
-      }
-
-      /*
-        MOBILE HAMBURGER MENU
-      */
-
-      const mobileMenuButton = document.getElementById("mobileMenuButton");
-
-      const mobileMenu = document.getElementById("mobileMenu");
-
-      mobileMenuButton.addEventListener("click", function () {
-        const isOpen = mobileMenu.classList.toggle("open");
-
-        mobileMenuButton.setAttribute(
-          "aria-expanded",
-          isOpen ? "true" : "false",
-        );
-      });
-
-      /*
-        CLOSE MOBILE MENU AFTER SELECTING A LINK
-      */
-
-      mobileMenu.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", function () {
-          mobileMenu.classList.remove("open");
-
-          mobileMenuButton.setAttribute("aria-expanded", "false");
-        });
-      });
-    </script>
-
-    <!-- HELVETICA NEUE FONT DIAGNOSTICS -->
-
-    <script>
-      (async function verifyHelveticaNeue() {
-        console.log(
-          "%c HELVETICA NEUE FONT VERIFICATION ",
-          "background:#171717;color:#fff;padding:6px 12px;font-weight:bold;",
-        );
-
-        if (!document.fonts) {
-          console.error("Font Loading API is not supported in this browser.");
-          return;
-        }
-
-        try {
-          const loadedFaces = await document.fonts.load(
-            '500 13px "Helvetica Neue"',
-          );
-
-          await document.fonts.ready;
-
-          console.log("Requested Helvetica Neue font faces:", loadedFaces);
-        } catch (error) {
-          console.error("Error while loading Helvetica Neue:", error);
-        }
-
-        const fontFaces = [...document.fonts].filter(
-          (face) =>
-            face.family.replaceAll('"', "").toLowerCase() === "helvetica neue",
-        );
-
-        console.log("Helvetica Neue font faces found:", fontFaces.length);
-
-        console.table(
-          fontFaces.map((face) => ({
-            family: face.family,
-            weight: face.weight,
-            style: face.style,
-            status: face.status,
-          })),
-        );
-
-        const samples = [
-          ["Body", document.body],
-          ["Main heading", document.querySelector("h1")],
-          ["Bio paragraph", document.querySelector(".bio-links")],
-          [
-            "Research paragraph",
-            document.querySelector("#research-interests p:last-child"),
-          ],
-          ["Navigation", document.querySelector(".secondary-nav-link")],
-        ];
-
-        console.table(
-          samples.map(([name, element]) => {
-            if (!element) {
-              return { element: name, result: "Element not found" };
-            }
-
-            const style = getComputedStyle(element);
-
-            return {
-              element: name,
-              computedFontFamily: style.fontFamily,
-              fontSize: style.fontSize,
-              fontWeight: style.fontWeight,
-            };
-          }),
-        );
-
-        const loaded = fontFaces.some((face) => face.status === "loaded");
-
-        if (loaded) {
-          console.log(
-            "%c SUCCESS: Helvetica Neue has loaded.",
-            "color:green;font-weight:bold;font-size:14px",
-          );
-        } else {
-          console.error(
-            "Helvetica Neue has NOT been confirmed as loaded. Check the Network tab for HelveticaNeueCyr-Medium.woff.",
-          );
-        }
-
-        console.log(
-          "Check DevTools → Network for the font file, and Elements → Computed → Rendered Fonts to confirm the actual rendered font.",
-        );
-      })();
-    </script>
-  </body>
-=======
-<!DOCTYPE html>
-
-<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rohan's Website</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rohan Dhiman</title>
+  <meta name="description" content="Rohan Dhiman: researcher at Lexsi Labs working on tabular and time-series foundation models. Incoming MSCS student at NYU Courant." />
+  <meta name="theme-color" content="#171717" />
+  <meta property="og:title" content="Rohan Dhiman" />
+  <meta property="og:description" content="Foundation models for tabular and time-series data. Lexsi Labs, NYU Courant (incoming)." />
+  <meta property="og:type" content="website" />
+
+  <!-- Inter loads from Google Fonts for a consistent look on every browser; the stack below falls back to each OS's best system sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --font: "Inter", "Helvetica Neue", Helvetica, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", Arial, sans-serif;
+      --ink: #222; --text: #333; --muted: #666; --rule: #e5e5e5;
+      --link: #0088cc; --link-hover: #005580; --link-dark: #005f8f;
+      --nav: #171717; --nav-text: #999;
+      --top: 40px; --sub: 46px;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--top) + var(--sub) + 12px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { margin: 0; padding-top: var(--top); font-family: var(--font); font-size: 13px; line-height: 1.45; color: var(--text); background: #fff; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+    a { color: var(--link); text-decoration: none; cursor: pointer; }
+    a:hover { color: var(--link-hover); text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f6f7f9;
-      color: #171717;
-    }
+    /* primary dark bar */
+    .topbar { position: fixed; inset: 0 0 auto 0; z-index: 200; height: var(--top); background: var(--nav); }
+    .topbar .wrap { display: flex; align-items: center; height: 100%; }
+    .brand { padding-right: 20px; font-size: 20px; font-weight: 700; color: var(--nav-text); white-space: nowrap; }
+    .brand:hover { color: #fff; text-decoration: none; }
+    .topnav { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; }
+    .topnav a { display: flex; align-items: center; height: 100%; padding: 0 12px; font-size: 13px; font-weight: 700; color: var(--nav-text); }
+    .topnav a:hover { background: #252525; color: #fff; text-decoration: none; }
+    .topnav a[aria-current="page"] { background: #000; color: #fff; }
+    .menu-btn { display: none; margin-left: auto; width: 40px; height: 40px; padding: 0; background: none; border: 0; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+    .menu-btn span { display: block; width: 22px; height: 2px; background: var(--nav-text); }
+    .menu-btn:hover span { background: #fff; }
+    .mobile-menu { display: none; position: absolute; left: 0; right: 0; top: var(--top); background: var(--nav); border-top: 1px solid #292929; box-shadow: 0 6px 12px rgba(0,0,0,.25); }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 12px 20px; font-size: 14px; font-weight: 700; color: var(--nav-text); }
+    .mobile-menu a:hover { background: #252525; color: #fff; text-decoration: none; }
+    .mobile-menu a[aria-current="page"] { background: #000; color: #fff; }
 
-    header {
-      padding: 24px 40px;
-      background: white;
-      border-bottom: 1px solid #e5e5e5;
-    }
+    /* secondary white bar */
+    .subbar { position: sticky; top: var(--top); z-index: 99; height: var(--sub); background: #fff; border-bottom: 1px solid var(--rule); box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .subbar .wrap { height: 100%; }
+    .subnav { display: flex; height: 100%; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .subnav::-webkit-scrollbar { display: none; }
+    .subnav li { flex: 0 0 auto; height: 100%; }
+    .subnav a { display: flex; align-items: center; height: 100%; padding: 0 14px; border-bottom: 3px solid transparent; font-size: 13px; white-space: nowrap; }
+    .subnav a:hover { border-bottom-color: rgba(0,136,204,.25); color: var(--link-hover); text-decoration: none; }
+    .subnav a.selected { background: rgba(0,136,204,.06); border-bottom-color: var(--link); color: var(--link-dark); font-weight: 700; }
 
-    main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 50px 24px;
-    }
+    /* page */
+    main { position: relative; padding: 0 16px; }
+    .banner { position: absolute; inset: 0 0 auto 0; height: 73px; background: #f0f3f6 url("./assets/banner.png") center / cover no-repeat; pointer-events: none; }
+    .content { position: relative; z-index: 2; max-width: 832px; }
+    h1 { margin: 0; padding-top: 20px; font-size: 32px; line-height: 38px; font-weight: 700; color: var(--ink); }
+    h2 { margin: 0 0 12px; font-size: 25px; line-height: 30px; font-weight: 700; color: var(--ink); }
+    hr { margin: 18px 0; border: 0; border-top: 1px solid var(--rule); }
+    .lead-rule { margin: 14px 0 20px; }
+    p { margin: 0; }
 
-    h1 {
-      font-size: 42px;
-      margin: 0 0 12px;
-    }
+    .profile { float: left; position: relative; width: 200px; height: 200px; margin: 0 20px 10px 0; border: 1px solid #222; box-shadow: 2px 2px 8px rgba(0,0,0,.5); overflow: hidden; background: #ddd; }
+    .profile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .arrow { position: absolute; bottom: 5px; padding: 4px 8px; background: none; border: 0; color: #fff; font: 700 30px/28px var(--font); text-shadow: 0 1px 3px rgba(0,0,0,.6); cursor: pointer; }
+    .arrow:hover { opacity: .75; }
+    .arrow.left { left: 2px; } .arrow.right { right: 2px; }
+    .lexsi { display: inline-block; margin-top: 18px; }
+    .lexsi img { display: block; height: 30px; }
+    .clear { clear: both; }
+    .interests { margin-bottom: 14px; }
 
-    p {
-      color: #666;
-      font-size: 18px;
-    }
+    ul.news { margin: 0; padding-left: 18px; font-size: 12px; line-height: 18px; }
+    ul.news li { margin-bottom: 4px; }
 
-    .card {
-      margin-top: 40px;
-      padding: 30px;
-      background: white;
-      border-radius: 14px;
-      border: 1px solid #e5e5e5;
-    }
+    /* project cards */
+    .card { display: flex; gap: 18px; padding: 14px; margin-bottom: 14px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .card:hover { border-color: #d3d3d3; }
+    .media { flex: 0 0 440px; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; background: #000; border: 1px solid #dedede; }
+    .media iframe { position: absolute; left: 0; top: -80px; width: 100%; height: calc(100% + 80px); border: 0; }
+    .media.text { background: linear-gradient(135deg, #0b3a53, #0088cc); display: flex; align-items: center; justify-content: center; padding: 18px; color: #fff; font-size: 18px; line-height: 24px; font-weight: 600; text-align: center; }
+    .info { min-width: 0; flex: 1; padding: 2px 0; }
+    .kicker { margin-bottom: 7px; font-size: 11px; line-height: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; color: #777; }
+    .card h3 { margin: 0 0 7px; font-size: 18px; line-height: 23px; font-weight: 600; color: var(--ink); }
+    .meta { margin-bottom: 8px; font-size: 13px; line-height: 19px; color: #444; }
+    .authors { margin-bottom: 12px; font-size: 12px; line-height: 18px; color: var(--muted); }
+    .desc { margin-bottom: 12px; font-size: 13px; line-height: 19px; color: #444; }
+    .tag { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 14px; border: 1px solid #e5d36a; border-radius: 3px; background: #fff3b0; color: #665719; font-size: 11px; font-weight: 600; letter-spacing: .07em; }
+    .tag.blue { border-color: #9fd3ee; background: #e6f4fb; color: var(--link-dark); }
+    .links { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; }
 
-    .ocean-ad {
-      width: 100%;
-      min-height: 300px;
-      margin-top: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #fafafa;
-      border: 1px dashed #ccc;
-      border-radius: 10px;
-    }
+    footer { margin-top: 30px; padding: 18px 16px 30px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--muted); }
+    footer .wrap { display: flex; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+    footer nav { display: flex; gap: 14px; }
 
-    .ocean-ad::before {
-      content: "Ocean Ad";
-      color: #999;
+    @media (max-width: 767px) {
+      .brand { font-size: 18px; padding-left: 16px; }
+      .topnav { display: none; }
+      .menu-btn { display: flex; margin-right: 10px; }
+      .banner { height: 73px; }
+      .card { flex-direction: column; }
+      .media { flex: none; width: 100%; }
     }
-
-    #ocean-debug {
-      margin-top: 20px;
-      padding: 12px;
-      background: #111;
-      color: #0f0;
-      font-family: monospace;
-      font-size: 13px;
-      white-space: pre-wrap;
+    @media (max-width: 480px) {
+      h1 { font-size: 28px; }
+      .profile { float: none; margin: 0 auto 16px; }
     }
+    @media (min-width: 768px) { .mobile-menu { display: none !important; } }
   </style>
-
 </head>
 
 <body>
-
-  <header>
-    <strong>Rohan</strong>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./index.html">Rohan Dhiman</a>
+      <nav aria-label="Main">
+        <ul class="topnav">
+          <li><a href="./index.html" aria-current="page">Home</a></li>
+          <li><a href="./publication.html">Publications</a></li>
+          <li><a href="./research-notes.html">Research Notes</a></li>
+        </ul>
+      </nav>
+      <button id="menuBtn" class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile">
+      <a href="./index.html" aria-current="page">Home</a>
+      <a href="./publication.html">Publications</a>
+      <a href="./research-notes.html">Research Notes</a>
+    </nav>
   </header>
 
-  <main>
-    <h1>Welcome to Rohan's Website 👋</h1>
+  <div class="subbar">
+    <div class="wrap">
+      <nav aria-label="On this page">
+        <ul class="subnav" id="subnav">
+          <li><a href="#bio" class="selected">Bio</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#research">Research</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
 
-```
-<p>
-  This is a test website running on GitHub Pages with Ocean Ads.
-</p>
+  <main class="wrap">
+    <div class="banner" aria-hidden="true"></div>
+    <div class="content">
+      <section id="bio">
+        <h1>Rohan Dhiman</h1>
+        <hr class="lead-rule" />
 
-<div class="card">
-  <h2>Advertisement</h2>
+        <div class="profile">
+          <img id="profileImage" src="./assets/Profile1.png" alt="Rohan Dhiman" width="200" height="200" />
+          <button type="button" class="arrow left" id="prevBtn" aria-label="Previous profile image">&lt;</button>
+          <button type="button" class="arrow right" id="nextBtn" aria-label="Next profile image">&gt;</button>
+        </div>
 
-  <div class="ocean-ad"></div>
+        <p>
+          I'm an incoming MSCS student at
+          <a href="https://cims.nyu.edu/" target="_blank" rel="noopener noreferrer">NYU Courant Institute of Mathematical Sciences</a>,
+          advised by
+          <a href="https://scholar.google.com/citations?user=YcdbfSgAAAAJ&hl=es" target="_blank" rel="noopener noreferrer">Mohamed Bouadi</a>.
+          I work at
+          <a href="https://lexsi.ai/resources/research-papers" target="_blank" rel="noopener noreferrer">Lexsi Labs</a>,
+          researching tabular and time-series foundation models and open problems in artificial intelligence. I completed my B.E. in Computer Engineering at
+          <a href="https://www.tcetmumbai.in/" target="_blank" rel="noopener noreferrer">Thakur College of Engineering and Technology</a>,
+          affiliated with the
+          <a href="https://mu.ac.in/" target="_blank" rel="noopener noreferrer">University of Mumbai</a>,
+          advised by Prof.
+          <a href="https://scholar.google.com/citations?user=NmeCY4oAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Veena Kulkarni</a>
+          and Prof. Sudhir Mundra.
+        </p>
 
-  <div id="ocean-debug"></div>
-</div>
-```
+        <a class="lexsi" href="https://lexsi.ai/resources/research-papers" target="_blank" rel="noopener noreferrer" aria-label="Lexsi Labs research papers">
+          <img src="./assets/lexsi_labs_logo.svg" alt="Lexsi Labs" />
+        </a>
+        <div class="clear"></div>
 
+        <hr style="margin-top: 4px" />
+
+        <p class="interests">
+          Research Interests: Foundation Models (Tabular &amp; Time Series); In-Context Learning; Mixture-of-Experts; Memory-Augmented and Looped Transformers; Synthetic Data &amp; Generative Priors; Representation &amp; Causal Learning; Equivariance &amp; Symmetry-Preserving Learning; Generalization &amp; Robustness; Uncertainty Quantification; Scalable Learning Systems; Large-Scale Pretraining &amp; Evaluation.
+        </p>
+        <p>
+          My current research focuses on building <strong>sign-invariant Mixture-of-Experts (MoE) models for time-series foundation models</strong>. I also explore curiosity-driven projects that help me deepen my understanding and expand my knowledge.
+        </p>
+      </section>
+
+      <hr />
+
+      <section id="news">
+        <h2>News</h2>
+        <ul class="news">
+          <li><strong>Oct. 2026:</strong> Joined <a href="https://lnkd.in/p/d5eSkdb5" target="_blank" rel="noopener noreferrer">Lexsi Labs</a> as a Research Intern, working on foundation models and open problems in frontier AI.</li>
+          <li><strong>Apr. 2026:</strong> Selected among the <a href="https://lnkd.in/p/dbgwcTEY" target="_blank" rel="noopener noreferrer">Top 12 teams</a> out of 5,000+ participants at India Innovates 2026, advancing to ministry evaluation at Bharat Mandapam.</li>
+          <li><strong>Apr. 2026:</strong> Celebrated my <a href="https://lnkd.in/p/dbgwcTEY" target="_blank" rel="noopener noreferrer">11th hackathon win</a>!</li>
+          <li><strong>Apr. 2026:</strong> Another win at <a href="https://lnkd.in/p/dpyCay2c" target="_blank" rel="noopener noreferrer">Hackanova 5.0</a>, building an AI-powered system for discovering and applying to government schemes using sub-7B models.</li>
+          <li><strong>Dec. 2025:</strong> Recognized among the <a href="https://lnkd.in/p/dpyCay2c" target="_blank" rel="noopener noreferrer">Top 15 ideas nationwide</a> at IIM Ahmedabad's Masterplan – The Red Brick Summit 2025.</li>
+          <li><strong>Dec. 2025:</strong> Secured <a href="https://lnkd.in/p/dZSK46hw" target="_blank" rel="noopener noreferrer">2nd place</a> at IEEE SPIT AIRAVAT Hackathon.</li>
+          <li><strong>2025:</strong> Won <a href="https://lnkd.in/p/dZSK46hw" target="_blank" rel="noopener noreferrer">1st prize</a> at COGNITIA – Code the Future with AI/ML.</li>
+          <li><strong>Mar. 2025:</strong> Secured <a href="https://lnkd.in/p/dZSK46hw" target="_blank" rel="noopener noreferrer">1st place</a> at Hack2Infinity 2025, a 24-hour national-level hackathon.</li>
+          <li><strong>2025:</strong> Secured <a href="https://lnkd.in/p/d_9Q2iqE" target="_blank" rel="noopener noreferrer">Runner-Up</a> at Softlink Global × IIT Bombay Logithon, among 250+ teams.</li>
+          <li><strong>2024:</strong> Presented at <a href="https://lnkd.in/p/d_9Q2iqE" target="_blank" rel="noopener noreferrer">Udyamitsav, IIT Jammu</a>, pitching our venture to investors and industry leaders.</li>
+          <li><strong>2025:</strong> Won the Web/App domain and ranked among the <a href="https://lnkd.in/p/d_9Q2iqE" target="_blank" rel="noopener noreferrer">Top 5 teams</a> at LOC 7.0, DJ Sanghvi.</li>
+          <li><strong>2024:</strong> Won <a href="https://lnkd.in/p/d_9Q2iqE" target="_blank" rel="noopener noreferrer">1st prize</a> at HACK'NDORE, presenting our solution to the Indore Municipal Corporation.</li>
+        </ul>
+      </section>
+
+      <hr />
+
+      <section id="research">
+        <h2>Selected Research Works / Projects</h2>
+
+        <article class="card">
+          <div class="media text">Sign-invariant MoE for time-series foundation models</div>
+          <div class="info">
+            <div class="kicker">Current research</div>
+            <h3>Sign-Invariant Mixture-of-Experts for Time-Series Foundation Models</h3>
+            <p class="meta">Lexsi Labs &middot; 2026</p>
+            <p class="desc">
+              Training Timestral-5M from random initialization on the CauKer2M synthetic corpus and evaluating zero-shot on all 97 GIFT-Eval configurations against a seasonal-naive reference, alongside an Orion baseline.
+            </p>
+            <span class="tag blue">ONGOING RESEARCH</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="media">
+            <iframe src="https://drive.google.com/file/d/1Y6O7SHZtNWbOFXnXG-GVIoUEhQrk4g55/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Diagonals - News Intelligence Platform"></iframe>
+          </div>
+          <div class="info">
+            <div class="kicker">Featured project</div>
+            <h3>Diagonals: News Intelligence Platform</h3>
+            <p class="meta">Google AdMob &middot; 2025</p>
+            <p class="authors">Rohan Dhiman* &middot; Sachin Gupta*</p>
+            <span class="tag">SIDE PROJECT</span>
+            <div class="links">
+              <a href="https://drive.google.com/file/d/1Y6O7SHZtNWbOFXnXG-GVIoUEhQrk4g55/view" target="_blank" rel="noopener noreferrer">Watch the demo</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
   </main>
 
-  <!-- Ocean Ads CDN -->
-
-  <script
-    src="https://prime-api.oceanadnetwork.com/cdn/p/92040231-8f0e-4308-8e69-ec8e9db0023a/init.js"
-    onload="window.__oceanCdnLoaded = true"
-    onerror="window.__oceanCdnLoaded = false">
-  </script>
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Rohan Dhiman</span>
+      <nav aria-label="Footer">
+        <a href="https://github.com/iamrohandhiman" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://lexsi.ai/resources/research-papers" target="_blank" rel="noopener noreferrer">Lexsi Labs</a>
+        <a href="#bio">Back to top</a>
+      </nav>
+    </div>
+  </footer>
 
   <script>
     (function () {
-      const debug = document.getElementById("ocean-debug");
-
-      function log(message, value) {
-        const line =
-          message +
-          (value !== undefined ? " " + JSON.stringify(value, null, 2) : "");
-
-        console.log("[Ocean Test]", line);
-        debug.textContent += line + "\n";
+      /* secondary nav: highlight on click and while scrolling */
+      var links = Array.prototype.slice.call(document.querySelectorAll("#subnav a"));
+      function select(id) {
+        links.forEach(function (a) { a.classList.toggle("selected", a.getAttribute("href") === "#" + id); });
       }
-
-      log("CDN loaded:", window.__oceanCdnLoaded);
-
-      log("Hostname:", window.location.hostname);
-
-      log(
-        "OceanAds type:",
-        typeof window.OceanAds
-      );
-
-      log(
-        "Ocean config exists:",
-        !!window.__OCEAN_CONFIG__
-      );
-
-      if (!window.__OCEAN_CONFIG__) {
-        log("ERROR: __OCEAN_CONFIG__ is missing.");
-        return;
+      links.forEach(function (a) {
+        a.addEventListener("click", function () { select(a.getAttribute("href").slice(1)); });
+      });
+      var sections = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); }).filter(Boolean);
+      function onScroll() {
+        var y = window.scrollY + 140, current = sections[0] && sections[0].id;
+        sections.forEach(function (s) { if (s.offsetTop <= y) current = s.id; });
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1].id;
+        if (current) select(current);
       }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
 
-      const config = window.__OCEAN_CONFIG__;
+      /* profile carousel */
+      var imgs = ["./assets/Profile1.png", "./assets/Profile2.png"], i = 0;
+      var el = document.getElementById("profileImage");
+      function show(n) { i = (n + imgs.length) % imgs.length; el.src = imgs[i]; }
+      document.getElementById("prevBtn").addEventListener("click", function () { show(i - 1); });
+      document.getElementById("nextBtn").addEventListener("click", function () { show(i + 1); });
 
-      log(
-        "Configured websites:",
-        Object.keys(config.websites || {})
-      );
-
-      /*
-       * The CDN currently stores:
-       *
-       *   https://iamrohandhiman.github.io
-       *
-       * but the browser hostname is:
-       *
-       *   iamrohandhiman.github.io
-       *
-       * Add the hostname-form key.
-       */
-      const currentHost = window.location.hostname;
-
-      if (
-        config.websites["https://iamrohandhiman.github.io"] &&
-        !config.websites[currentHost]
-      ) {
-        config.websites[currentHost] =
-          config.websites["https://iamrohandhiman.github.io"];
+      /* mobile menu */
+      var btn = document.getElementById("menuBtn"), menu = document.getElementById("mobileMenu");
+      function setMenu(open) {
+        menu.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
       }
-
-      log(
-        "Websites after normalization:",
-        Object.keys(config.websites || {})
-      );
-
-      /*
-       * Turn on SDK debug mode.
-       */
-      window.__OCEAN_DEBUG__ = true;
-
-      /*
-       * The SDK has already loaded its config internally.
-       * Force initialization again after the config mutation.
-       *
-       * Also support the manual-init helper from the CDN.
-       */
-      window.addEventListener("load", function () {
-        log("window load fired");
-
-        log(
-          "OceanAds type at load:",
-          typeof window.OceanAds
-        );
-
-        log(
-          "Manual init helper:",
-          typeof window.__OCEAN_MANUAL_INIT__
-        );
-
-        if (typeof window.__OCEAN_MANUAL_INIT__ === "function") {
-          log("Calling __OCEAN_MANUAL_INIT__...");
-
-          window.__OCEAN_MANUAL_INIT__()
-            .then(function () {
-              log("Ocean Ads manual init resolved.");
-
-              if (window.OceanAds) {
-                log(
-                  "SDK ready:",
-                  window.OceanAds.isReady()
-                );
-              }
-            })
-            .catch(function (error) {
-              console.error("[Ocean Test] Init error:", error);
-              log(
-                "INIT ERROR:",
-                error && error.message
-                  ? error.message
-                  : String(error)
-              );
-            });
-
-        } else if (window.OceanAds) {
-          log("Calling OceanAds.forceInit...");
-
-          window.OceanAds.forceInit()
-            .then(function () {
-              log("Ocean Ads forceInit resolved.");
-              log(
-                "SDK ready:",
-                window.OceanAds.isReady()
-              );
-            })
-            .catch(function (error) {
-              console.error("[Ocean Test] forceInit error:", error);
-              log(
-                "FORCE INIT ERROR:",
-                error && error.message
-                  ? error.message
-                  : String(error)
-              );
-            });
-
-        } else {
-          log("ERROR: window.OceanAds does not exist.");
-        }
+      btn.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+      menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+      document.addEventListener("click", function (e) {
+        if (!menu.contains(e.target) && !btn.contains(e.target)) setMenu(false);
       });
     })();
   </script>
-
 </body>
->>>>>>> 6c0281d91d9d8f8a601f79bdbaef2afe3922752b
 </html>
